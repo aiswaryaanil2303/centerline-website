@@ -340,6 +340,17 @@
             line-height: 1.75;
         }
 
+        .strategic-callout {
+            margin-top: 28px;
+            padding: 20px 24px;
+            border-radius: 10px;
+            background: #e7f4f5;
+            border-left: 4px solid #138b98;
+            color: #123746;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
         /* GALLERY */
         .gallery-grid {
             display: grid;
@@ -453,9 +464,26 @@
             margin: 34px auto 0;
             padding-top: 18px;
             border-top: 1px solid rgba(255, 255, 255, 0.14);
-            text-align: center;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
             font-size: 13px;
             color: #9fb7bd;
+        }
+
+        .copyright p {
+            margin: 0;
+        }
+
+        .footer-credit a {
+            color: #7dd3d4;
+            font-weight: 700;
+        }
+
+        .footer-credit a:hover {
+            color: #ffffff;
         }
 
         @media (max-width: 1100px) {
@@ -508,6 +536,7 @@
                     <a href="/about/#who-we-are">Who We Are</a>
                     <a href="/about/#message-from-management">Message from Management</a>
                     <a href="/about/#our-history">Our History</a>
+                    <a href="/about/#certifications">Certifications</a>
                     <a href="/about/#why-centerline">Why Choose Us</a>
                     <a href="/about/#our-approach">Our Approach</a>
                 </div>
@@ -550,22 +579,25 @@
             <!-- OVERVIEW + PHOTO -->
             <div class="intro-split">
                 <div class="intro-block">
-                    <div class="section-label">What We Do</div>
-                    <h2>Ready-to-use clinical rooms built for adaptability.</h2>
+                    <div class="section-label">Executive Summary: The Pressing Need</div>
+                    <h2>Faster, cleaner, and scalable healthcare spaces.</h2>
                     <p>
-                        Hospitals and clinics often need new treatment rooms, diagnostic spaces,
-                        or patient areas without long, disruptive building work. Modular
-                        construction helps organize clinical layouts cleanly and efficiently.
+                        The need for healthcare modular construction is more pressing than ever.
+                        The healthcare sector faces immense pressure from aging populations, rising costs,
+                        rapidly evolving technology, and the constant threat of public health crises
+                        such as pandemics. Traditional construction is often too slow, too disruptive,
+                        and too expensive to meet these demands.
                     </p>
                     <p>
-                        Centerline coordinates space planning, modular room buildouts, utility
-                        integration, and handover so clinical teams can start working smoothly.
+                        Modular construction emerges as a vital solution, offering the speed, precision,
+                        cost certainty, and scalability that modern healthcare requires—and Centerline
+                        coordinates design, modular buildout, utility integration, and turnkey handover.
                     </p>
                 </div>
 
                 <div class="featured-photo">
-                    <img src="{% static 'images/modular-construction.png' %}" alt="Modular healthcare treatment room with wall panels, sink, and clinical equipment">
-                    <div class="photo-caption">Modular Clinical Room &amp; Wall Panel System</div>
+                    <img src="{% static 'images/projects/modular-operating-theater.jpg' %}" alt="Completed modular operating theater with laminar ceiling, surgical lights, and cabinets">
+                    <div class="photo-caption">Completed Modular Operating Theater &amp; Laminar Ceiling</div>
                 </div>
             </div>
 
@@ -579,61 +611,97 @@
                 <div class="objectives-grid">
                     <div class="objective-card">
                         <div class="objective-num">01</div>
-                        <h3>Organized Clinical Layouts</h3>
+                        <h3>Speed &amp; Rapid Readiness</h3>
                     </div>
                     <div class="objective-card">
                         <div class="objective-num">02</div>
-                        <h3>Faster Room Readiness</h3>
+                        <h3>Precision Build Quality</h3>
                     </div>
                     <div class="objective-card">
                         <div class="objective-num">03</div>
-                        <h3>Easy-to-Clean Surfaces</h3>
+                        <h3>Cost Certainty</h3>
                     </div>
                     <div class="objective-card">
                         <div class="objective-num">04</div>
-                        <h3>Utility &amp; Equipment Fit</h3>
+                        <h3>Minimal Disruption</h3>
                     </div>
                     <div class="objective-card">
                         <div class="objective-num">05</div>
-                        <h3>Future Room Expansion</h3>
+                        <h3>Scalable Expansion</h3>
                     </div>
                 </div>
             </div>
 
             <!-- CAPABILITIES -->
             <div class="capabilities-block">
-                <div class="section-label">How It Works</div>
-                <h2>Modular Construction &amp; Space Integration</h2>
+                <div class="section-label">Modular Applications</div>
+                <h2>Healthcare Facilities Built with Modular Precision</h2>
 
                 <div class="capabilities-grid">
                     <div class="capability-card">
-                        <h3>Clinical &amp; Diagnostic Rooms</h3>
+                        <h3>Patient Tower Additions</h3>
                         <p>
-                            Modular room layouts suited for consultation suites, procedure rooms,
-                            imaging/diagnostic areas, and patient care bays.
+                            Multi-story wings with patient rooms and nurse stations designed for
+                            comfort, hygiene, and clinical workflow efficiency.
                         </p>
                     </div>
                     <div class="capability-card">
-                        <h3>Modular Wall &amp; Ceiling Systems</h3>
+                        <h3>Emergency Departments (ED) &amp; Urgent Care Centers</h3>
                         <p>
-                            Clean, flush modular panels and ceiling grids designed to support
-                            lighting, airflow diffusers, and clinical fixtures.
+                            Fast-deployment units to rapidly expand emergency triage, observation,
+                            and urgent care capacity.
                         </p>
                     </div>
                     <div class="capability-card">
-                        <h3>Hand Hygiene &amp; Clinical Access</h3>
+                        <h3>Diagnostic &amp; Imaging Suites</h3>
                         <p>
-                            Thoughtful placement of sinks, dispensers, workstations, and medical
-                            outlets for smooth staff movement.
+                            MRI, CT scan, and X-ray rooms engineered with precise shielding and
+                            environmental controls.
                         </p>
                     </div>
                     <div class="capability-card">
-                        <h3>Coordinated Turnkey Delivery</h3>
+                        <h3>Laboratory Spaces (BSL-2)</h3>
                         <p>
-                            Aligned with hospital ventilation, medical gas, and electrical services
-                            from planning through final handover.
+                            Complex BSL-2 (Biosafety Level 2) laboratories built for clinical
+                            research, diagnostics, and testing.
                         </p>
                     </div>
+                    <div class="capability-card">
+                        <h3>Pharmacy Facilities</h3>
+                        <p>
+                            Sterile compounding rooms and retail pharmacies aligned with strict
+                            cleanroom and environmental standards.
+                        </p>
+                    </div>
+                    <div class="capability-card">
+                        <h3>Surgical Suites</h3>
+                        <p>
+                            Operating rooms built to exacting standards for air filtration, surgical
+                            lighting, wall systems, and medical equipment integration.
+                        </p>
+                    </div>
+                    <div class="capability-card">
+                        <h3>Clinical Offices &amp; Administration Buildings</h3>
+                        <p>
+                            Separate structures for outpatient clinics, consultation suites, and
+                            hospital administrative staff.
+                        </p>
+                    </div>
+                    <div class="capability-card">
+                        <h3>Mobilization &amp; Temporary Facilities</h3>
+                        <p>
+                            Surge capacity units, temporary testing or vaccination clinics, and
+                            swing space during hospital renovations.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="strategic-callout">
+                    <strong>A Strategic Imperative:</strong> The pressures of cost, time, quality, and
+                    disruption inherent in healthcare align directly with modular building. As technology
+                    matures, modular construction is shifting from an alternative option to a
+                    <strong>standard, first-consideration method</strong> for building the resilient,
+                    adaptable, and efficient healthcare facilities of the future.
                 </div>
             </div>
 
@@ -644,12 +712,20 @@
 
                 <div class="gallery-grid">
                     <div class="gallery-card">
-                        <img src="{% static 'images/modular-construction.png' %}" alt="Modular healthcare room interior with bed, hand sink, and clinical workstation">
-                        <div class="gallery-caption">Modular Patient &amp; Procedure Room</div>
+                        <img src="{% static 'images/projects/modular-surgical-suite.jpg' %}" alt="Modular surgical suite with integrated wall panels and ceiling booms">
+                        <div class="gallery-caption">Modular Surgical Suite &amp; Wall Systems</div>
                     </div>
                     <div class="gallery-card">
-                        <img src="{% static 'images/modular-construction.png' %}" alt="Modular wall panels and integrated medical outlets">
-                        <div class="gallery-caption">Clean Wall Panels &amp; Integrated Fixtures</div>
+                        <img src="{% static 'images/projects/modular-or-cleanroom.jpg' %}" alt="Modular cleanroom operating theater with seamless walls and ceiling pendant">
+                        <div class="gallery-caption">Modular Cleanroom Theater &amp; Pendant Fit-Out</div>
+                    </div>
+                    <div class="gallery-card">
+                        <img src="{% static 'images/projects/modular-patient-suite.jpg' %}" alt="Modular patient and maternity suite with wood-finish wall panels">
+                        <div class="gallery-caption">Modular Patient &amp; Maternity Care Room</div>
+                    </div>
+                    <div class="gallery-card">
+                        <img src="{% static 'images/projects/modular-wall-framing.jpg' %}" alt="Modular wall panel and overhead ceiling grid framing during installation">
+                        <div class="gallery-caption">Modular Partition &amp; Ceiling Grid Framing</div>
                     </div>
                 </div>
             </div>
@@ -694,7 +770,15 @@
             </div>
         </div>
         <div class="copyright">
-            © <span id="current-year"></span> Centerline Technical Services Co. LLC. All Rights Reserved.
+            <p>© <span id="current-year"></span> Centerline Technical Services Co. LLC. All Rights Reserved.</p>
+            <div class="footer-credit">
+                Designed and Developed by
+                <a href="https://www.inspirezesttechnologies.com/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    InspireZest Technologies Pvt Ltd
+                </a>
+            </div>
         </div>
     </footer>
 

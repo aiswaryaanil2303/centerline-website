@@ -340,6 +340,82 @@
             line-height: 1.75;
         }
 
+        .objective-card p {
+            margin-top: 8px;
+            color: #5c737c;
+            font-size: 13px;
+            line-height: 1.65;
+        }
+
+        /* TECHNICAL SPECS & DEPARTMENTS */
+        .specs-table-wrap {
+            margin-top: 24px;
+            overflow-x: auto;
+            border: 1px solid #dce9eb;
+            border-radius: 12px;
+        }
+
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14.5px;
+        }
+
+        .specs-table th,
+        .specs-table td {
+            padding: 16px 20px;
+            text-align: left;
+            border-bottom: 1px solid #e4eff1;
+            vertical-align: top;
+        }
+
+        .specs-table tr:last-child th,
+        .specs-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .specs-table th {
+            width: 28%;
+            background: #f3f8f9;
+            color: #103746;
+            font-family: 'Manrope', sans-serif;
+            font-weight: 700;
+        }
+
+        .specs-table td {
+            color: #526973;
+            line-height: 1.75;
+            background: #ffffff;
+        }
+
+        .dept-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            margin-top: 24px;
+        }
+
+        .dept-card {
+            background: #f3f8f9;
+            border: 1px solid #dce9eb;
+            border-top: 4px solid #138b98;
+            border-radius: 12px;
+            padding: 22px;
+        }
+
+        .dept-card h3 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 17px;
+            color: #103746;
+            margin-bottom: 8px;
+        }
+
+        .dept-card p {
+            color: #5c737c;
+            font-size: 14px;
+            line-height: 1.75;
+        }
+
         /* GALLERY */
         .gallery-grid {
             display: grid;
@@ -453,14 +529,35 @@
             margin: 34px auto 0;
             padding-top: 18px;
             border-top: 1px solid rgba(255, 255, 255, 0.14);
-            text-align: center;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
             font-size: 13px;
             color: #9fb7bd;
+        }
+
+        .copyright p {
+            margin: 0;
+        }
+
+        .footer-credit a {
+            color: #7dd3d4;
+            font-weight: 700;
+        }
+
+        .footer-credit a:hover {
+            color: #ffffff;
         }
 
         @media (max-width: 1100px) {
             .objectives-grid {
                 grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .dept-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
         }
 
@@ -480,6 +577,7 @@
             .intro-split,
             .objectives-grid,
             .capabilities-grid,
+            .dept-grid,
             .gallery-grid,
             .footer-container {
                 grid-template-columns: 1fr;
@@ -508,6 +606,7 @@
                     <a href="/about/#who-we-are">Who We Are</a>
                     <a href="/about/#message-from-management">Message from Management</a>
                     <a href="/about/#our-history">Our History</a>
+                    <a href="/about/#certifications">Certifications</a>
                     <a href="/about/#why-centerline">Why Choose Us</a>
                     <a href="/about/#our-approach">Our Approach</a>
                 </div>
@@ -553,19 +652,22 @@
                     <div class="section-label">What We Do</div>
                     <h2>Airflow built around patient safety and clinical care.</h2>
                     <p>
-                        Hospital HVAC goes beyond everyday temperature control. It manages clean air
-                        supply, room pressure direction, and filtration so clinical spaces stay safe
-                        for patients, doctors, nurses, and visitors.
+                        The need for specialized Healthcare HVAC (Heating, Ventilation, and Air Conditioning)
+                        is critical and non-negotiable in modern medical facilities. It goes far beyond
+                        simple comfort cooling and heating; it is a first-line defence mechanism for
+                        infection control, patient safety, and the success of medical procedures.
                     </p>
                     <p>
-                        Centerline handles the full lifecycle—design, supply, installation, testing,
-                        commissioning, and maintenance—tailored to each clinical zone.
+                        Healthcare HVAC is a sophisticated engineering discipline that integrates mechanical
+                        systems with medical science and infection control protocols. Investing in a properly
+                        designed, installed, and maintained system is a direct investment in positive patient
+                        outcomes, clinical efficacy, and operational integrity—handled end-to-end by Centerline.
                     </p>
                 </div>
 
                 <div class="featured-photo">
-                    <img src="{% static 'images/hvac-ahu.png' %}" alt="Hospital air handling unit and overhead ventilation ductwork">
-                    <div class="photo-caption">Hospital Air Handling Unit (AHU) &amp; Ductwork</div>
+                    <img src="{% static 'images/projects/hvac-rooftop-ahu.jpg' %}" alt="Rooftop hospital air handling unit and insulated ductwork">
+                    <div class="photo-caption">Rooftop Hospital Air Handling Unit (AHU) &amp; Ductwork</div>
                 </div>
             </div>
 
@@ -573,65 +675,139 @@
             <div class="objectives-block">
                 <div class="objectives-header">
                     <div class="section-label">Key Objectives</div>
-                    <h2>Why Specialized Healthcare HVAC Matters</h2>
+                    <h2>Core Objectives of Healthcare HVAC</h2>
                 </div>
 
                 <div class="objectives-grid">
                     <div class="objective-card">
                         <div class="objective-num">01</div>
                         <h3>Protect Patients</h3>
+                        <p>Patients are often immunocompromised and highly vulnerable to airborne pathogens.</p>
                     </div>
                     <div class="objective-card">
                         <div class="objective-num">02</div>
                         <h3>Protect Staff &amp; Visitors</h3>
+                        <p>Ensure a safe environment for those working in and visiting the facility.</p>
                     </div>
                     <div class="objective-card">
                         <div class="objective-num">03</div>
-                        <h3>Support Clinical Procedures</h3>
+                        <h3>Protect the Surrounding Community</h3>
+                        <p>Prevent the escape of hazardous airborne contaminants (e.g., from isolation rooms or labs).</p>
                     </div>
                     <div class="objective-card">
                         <div class="objective-num">04</div>
-                        <h3>Keep Facilities Running</h3>
+                        <h3>Enable Precision Medicine</h3>
+                        <p>Provide tightly controlled environments for sensitive procedures (surgery, chemotherapy, labs) and storage (pharmacies).</p>
                     </div>
                     <div class="objective-card">
                         <div class="objective-num">05</div>
-                        <h3>Protect Surrounding Areas</h3>
+                        <h3>Ensure Operational Continuity</h3>
+                        <p>HVAC is a life-safety system. Failure can lead to cancelled procedures, facility shutdowns, and risk to life.</p>
                     </div>
                 </div>
             </div>
 
-            <!-- CAPABILITIES -->
+            <!-- TECHNICAL SPECIFICATIONS -->
             <div class="capabilities-block">
-                <div class="section-label">How It Works</div>
-                <h2>Air &amp; Pressure Controls for Clinical Zones</h2>
+                <div class="section-label">Engineering Standards</div>
+                <h2>Healthcare HVAC Technical Specifications</h2>
 
-                <div class="capabilities-grid">
-                    <div class="capability-card">
-                        <h3>Negative Pressure (Isolation Rooms)</h3>
+                <div class="specs-table-wrap">
+                    <table class="specs-table">
+                        <tbody>
+                            <tr>
+                                <th>Air Filtration</th>
+                                <td>High-Efficiency Particulate Air (HEPA) Filters (MERV 17–20) are standard for critical clinical zones.</td>
+                            </tr>
+                            <tr>
+                                <th>Room Pressurization</th>
+                                <td>
+                                    <strong>Positive Pressure:</strong> Operating Rooms and Protective Environments (e.g., burn or transplant patients).<br>
+                                    <strong>Negative Pressure:</strong> Isolation Rooms, ER waiting areas, bathrooms, and autopsy rooms.
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Ventilation (Air Changes per Hour – ACH)</th>
+                                <td>
+                                    Operating Rooms: <strong>20–25 ACH</strong> &nbsp;·&nbsp;
+                                    Isolation Rooms: <strong>12–15 ACH</strong> &nbsp;·&nbsp;
+                                    Patient Rooms: <strong>6–10 ACH</strong>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Temperature &amp; Humidity Control</th>
+                                <td>
+                                    <strong>Operating Rooms:</strong> 68–75°F, 45–55% RH &nbsp;·&nbsp;
+                                    <strong>Labs &amp; Pharmacies:</strong> Specific to processes.
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Redundancy &amp; Reliability</th>
+                                <td><strong>N+1 or N+2 Redundancy.</strong> Critical units have backup components (fans, pumps, compressors) and backup power (generators).</td>
+                            </tr>
+                            <tr>
+                                <th>Zoning &amp; System Separation</th>
+                                <td>Complex zoning segregated by risk category (e.g., separate systems for surgery, patient rooms, administration, and morgue).</td>
+                            </tr>
+                            <tr>
+                                <th>Materials &amp; Construction</th>
+                                <td>Hygienic, cleanable materials (stainless steel, antimicrobial coatings, non-porous surfaces) with sealed seams to prevent microbial growth and leakage.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- APPLICATIONS BY DEPARTMENT -->
+            <div class="capabilities-block">
+                <div class="section-label">Clinical Environments</div>
+                <h2>Applications by Department</h2>
+
+                <div class="dept-grid">
+                    <div class="dept-card">
+                        <h3>Operating Rooms</h3>
                         <p>
-                            Draws air into isolation rooms and filters exhaust so airborne contaminants stay
-                            contained and do not spread to corridors or nearby spaces.
+                            The pinnacle of HVAC design. Requires ultra-clean HEPA-filtered air,
+                            high positive pressure, high ACH, and precise laminar or non-turbulent
+                            airflow patterns (ceiling down over the patient) to sweep contaminants away.
                         </p>
                     </div>
-                    <div class="capability-card">
-                        <h3>Positive Pressure (Protective Rooms)</h3>
+                    <div class="dept-card">
+                        <h3>Isolation Rooms (Infectious)</h3>
                         <p>
-                            Keeps clean, filtered air flowing outward in rooms caring for vulnerable
-                            patients with weakened immune systems.
+                            Designed to contain pathogens. Negative pressure, dedicated exhaust,
+                            anterooms, and self-closing doors are standard.
                         </p>
                     </div>
-                    <div class="capability-card">
-                        <h3>HEPA Filtration &amp; Clean Airflow</h3>
+                    <div class="dept-card">
+                        <h3>Protective Environment Rooms</h3>
                         <p>
-                            High-efficiency particle filtration and directed airflow patterns for operating
-                            suites, ICUs, and high-care treatment rooms.
+                            Built for immunocompromised patients—the opposite of isolation, using
+                            positive pressure with HEPA-filtered supply air to protect patients
+                            from the outside environment.
                         </p>
                     </div>
-                    <div class="capability-card">
-                        <h3>Pressure Monitoring &amp; Exhaust Treatment</h3>
+                    <div class="dept-card">
+                        <h3>Pharmacies</h3>
                         <p>
-                            Tracks pressure differences between rooms and supports treated exhaust where
-                            required by facility guidelines.
+                            Essential for USP &lt;797&gt; and &lt;800&gt; compliance when compounding
+                            sterile and hazardous drugs, requiring negative pressure for hazardous
+                            drug compounding and precise environmental controls.
+                        </p>
+                    </div>
+                    <div class="dept-card">
+                        <h3>Laboratories</h3>
+                        <p>
+                            Handle hazardous chemicals and biological agents using constant-volume
+                            fume hoods with dedicated exhaust and specific pressure relationships to
+                            protect researchers.
+                        </p>
+                    </div>
+                    <div class="dept-card">
+                        <h3>Imaging Suites (MRI)</h3>
+                        <p>
+                            MRI machines require specialized, continuous cooling due to the immense
+                            heat generated by high-power magnets.
                         </p>
                     </div>
                 </div>
@@ -644,12 +820,20 @@
 
                 <div class="gallery-grid">
                     <div class="gallery-card">
-                        <img src="{% static 'images/hvac-ahu.png' %}" alt="Hospital air handling unit installation and overhead ductwork">
-                        <div class="gallery-caption">Hospital AHU &amp; Ductwork System</div>
+                        <img src="{% static 'images/projects/hvac-insulated-ductwork.jpg' %}" alt="Insulated overhead supply and return hospital HVAC ductwork">
+                        <div class="gallery-caption">Insulated Supply &amp; Return Air Ductwork</div>
                     </div>
                     <div class="gallery-card">
-                        <img src="{% static 'images/hvac-ahu.png' %}" alt="Airflow monitoring and mechanical plant controls">
-                        <div class="gallery-caption">Airflow Controls, Testing &amp; Commissioning</div>
+                        <img src="{% static 'images/projects/hvac-laminar-plenum.jpg' %}" alt="Operating room ceiling laminar airflow plenum frame installation">
+                        <div class="gallery-caption">Operating Room Laminar Airflow Ceiling Plenum</div>
+                    </div>
+                    <div class="gallery-card">
+                        <img src="{% static 'images/projects/hvac-rooftop-duct-network.jpg' %}" alt="External rooftop weatherproof HVAC ductwork and exhaust fan units">
+                        <div class="gallery-caption">External Weatherproof Ductwork &amp; Exhaust Units</div>
+                    </div>
+                    <div class="gallery-card">
+                        <img src="{% static 'images/projects/hvac-chilled-water-piping.jpg' %}" alt="Insulated chilled water piping with isolation valves and blue cladding">
+                        <div class="gallery-caption">Insulated Chilled Water Piping &amp; Isolation Valves</div>
                     </div>
                 </div>
             </div>
@@ -694,7 +878,15 @@
             </div>
         </div>
         <div class="copyright">
-            © <span id="current-year"></span> Centerline Technical Services Co. LLC. All Rights Reserved.
+            <p>© <span id="current-year"></span> Centerline Technical Services Co. LLC. All Rights Reserved.</p>
+            <div class="footer-credit">
+                Designed and Developed by
+                <a href="https://www.inspirezesttechnologies.com/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    InspireZest Technologies Pvt Ltd
+                </a>
+            </div>
         </div>
     </footer>
 

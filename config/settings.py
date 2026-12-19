@@ -13,12 +13,24 @@ SECRET_KEY = os.environ.get(
     "django-insecure-local-development-key-change-this"
 )
 
-# DEBUG = os.environ.get("DEBUG", "False").lower() == "true"
-DEBUG = True
+DEBUG = os.environ.get(
+    "DEBUG",
+    "False" if os.environ.get("VERCEL") else "True",
+).lower() == "true"
+
 ALLOWED_HOSTS = os.environ.get(
     "ALLOWED_HOSTS",
-    "localhost,127.0.0.1"
+    "localhost,127.0.0.1,.vercel.app,centerline.ae,.centerline.ae"
 ).split(",")
+
+CSRF_TRUSTED_ORIGINS = [
+    origin.strip()
+    for origin in os.environ.get(
+        "CSRF_TRUSTED_ORIGINS",
+        "https://*.vercel.app,https://centerline.ae,https://*.centerline.ae"
+    ).split(",")
+    if origin.strip()
+]
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -87,21 +99,19 @@ TIME_ZONE = "UTC"
 USE_I18N = True
 USE_TZ = True
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
 
 STATICFILES_DIRS = [
     BASE_DIR / 'core' / 'static',
 ]
 
 STATIC_ROOT = BASE_DIR / 'staticfiles'
+
 MAILERS = {
     "default": {
         "BACKEND": "django.core.mail.backends.console.EmailBackend",
     },
 }
-
-
-STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 STORAGES = {
     "default": {

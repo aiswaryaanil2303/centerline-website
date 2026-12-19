@@ -751,6 +751,95 @@
         }
 
         /* =====================================
+           INFRASTRUCTURE GALLERY SHOWCASE
+        ===================================== */
+
+        .about-gallery-section {
+            padding: 90px 7%;
+            background: #f1f7f8;
+        }
+
+        .about-gallery-container {
+            width: 100%;
+            max-width: 1366px;
+            margin: 0 auto;
+        }
+
+        .about-gallery-heading {
+            max-width: 780px;
+            margin: 0 auto 48px;
+            text-align: center;
+        }
+
+        .about-gallery-heading .eyebrow {
+            color: #138b98;
+            margin-bottom: 12px;
+        }
+
+        .about-gallery-heading h2 {
+            margin-bottom: 14px;
+            color: #103746;
+            font-family: 'Manrope',sans-serif;
+            font-size: clamp(30px,4vw,43px);
+            font-weight: 800;
+        }
+
+        .about-gallery-heading p {
+            color: #687e85;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .about-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3,minmax(0,1fr));
+            gap: 24px;
+        }
+
+        .about-gallery-card {
+            background: #ffffff;
+            border: 1px solid #dce9eb;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(13,57,69,.06);
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+
+        .about-gallery-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 35px rgba(13,57,69,.12);
+        }
+
+        .about-gallery-card img {
+            display: block;
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+        }
+
+        .about-gallery-caption {
+            padding: 16px 18px;
+        }
+
+        .about-gallery-caption span {
+            display: block;
+            margin-bottom: 5px;
+            color: #138b98;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+        }
+
+        .about-gallery-caption h3 {
+            color: #103746;
+            font-family: 'Manrope',sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        /* =====================================
            FOOTER
         ===================================== */
 
@@ -893,6 +982,478 @@
 
         .approach-step.about-reveal.is-visible:hover {
             transform: translateY(-6px);
+        }
+
+        /* =====================================
+           CERTIFICATIONS & ACCREDITATIONS
+        ===================================== */
+
+        .certifications-section {
+            padding: 95px 7%;
+            background: #ffffff;
+            scroll-margin-top: 85px;
+        }
+
+        .certifications-container {
+            width: 100%;
+            max-width: 1366px;
+            margin: 0 auto;
+        }
+
+        .certifications-heading {
+            max-width: 820px;
+            margin: 0 auto 50px;
+            text-align: center;
+        }
+
+        .certifications-heading .eyebrow {
+            color: #138b98;
+            margin-bottom: 12px;
+        }
+
+        .certifications-heading h2 {
+            margin-bottom: 14px;
+            color: #103746;
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(30px, 4vw, 43px);
+            font-weight: 800;
+        }
+
+        .certifications-heading p {
+            color: #627780;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        /* Interactive Showcase Layout */
+        .cert-showcase {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .cert-left-col {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .cert-selector-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .cert-selector-card {
+            width: 100%;
+            text-align: left;
+            font-family: inherit;
+            display: grid;
+            grid-template-columns: 155px 1fr auto;
+            align-items: center;
+            gap: 18px;
+            padding: 18px 20px;
+            background: #f7fbfc;
+            border: 1.5px solid #dce9eb;
+            border-left: 5px solid #c3dce0;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, background .25s ease;
+        }
+
+        .cert-selector-card:hover {
+            transform: translateX(4px);
+            background: #ffffff;
+            box-shadow: 0 10px 26px rgba(13, 57, 69, .08);
+        }
+
+        .cert-selector-card.is-active {
+            background: #ffffff;
+            border-color: #138b98;
+            box-shadow: 0 14px 32px rgba(13, 57, 69, .11);
+        }
+
+        .cert-selector-card.iso-9001.is-active {
+            border-left-color: #1f3b8f;
+        }
+
+        .cert-selector-card.iso-14001.is-active {
+            border-left-color: #11823b;
+        }
+
+        .cert-selector-card.iso-45001.is-active {
+            border-left-color: #c81e24;
+        }
+
+        .cert-selector-logo {
+            background: #ffffff;
+            border: 1px solid #e3eef0;
+            border-radius: 10px;
+            padding: 8px 10px;
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cert-selector-logo img {
+            max-width: 100%;
+            max-height: 58px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        .cert-selector-info {
+            min-width: 0;
+        }
+
+        .cert-pill {
+            display: inline-block;
+            padding: 3px 10px;
+            margin-bottom: 6px;
+            border-radius: 999px;
+            background: #e4f3f4;
+            color: #0b6f7c;
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+        }
+
+        .cert-selector-info h3 {
+            margin-bottom: 2px;
+            color: #103746;
+            font-family: 'Manrope', sans-serif;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .cert-selector-subtitle {
+            color: #138b98;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .cert-selector-meta {
+            color: #5d747d;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .cert-selector-meta strong {
+            color: #183b48;
+        }
+
+        .cert-selector-arrow {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #eaf4f5;
+            color: #138b98;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            font-weight: 800;
+            transition: background .25s ease, color .25s ease, transform .25s ease;
+        }
+
+        .cert-selector-card.is-active .cert-selector-arrow {
+            background: #138b98;
+            color: #ffffff;
+            transform: translateX(2px);
+        }
+
+        /* Scope Box */
+        .cert-scope-box {
+            padding: 20px 22px;
+            border: 1px solid #d5e5e8;
+            border-left: 4px solid #138b98;
+            border-radius: 12px;
+            background: #f3f8f9;
+        }
+
+        .cert-scope-box h4 {
+            margin-bottom: 6px;
+            color: #103746;
+            font-family: 'Manrope', sans-serif;
+            font-size: 14.5px;
+            font-weight: 800;
+        }
+
+        .cert-scope-box p {
+            color: #5b727b;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 14px;
+        }
+
+        .cert-pdf-download {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 8px;
+            background: #092f3d;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .25s ease;
+        }
+
+        .cert-pdf-download:hover {
+            background: #138b98;
+        }
+
+        /* Right Column: Live Certificate Frame */
+        .cert-viewer-panel {
+            background: #ffffff;
+            border: 1px solid #d5e5e8;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 16px 40px rgba(13, 57, 69, .10);
+        }
+
+        .cert-viewer-header {
+            padding: 16px 20px;
+            background: #092f3d;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .cert-viewer-title-wrap {
+            min-width: 0;
+        }
+
+        .cert-viewer-title-wrap span {
+            display: block;
+            color: #7dd3d4;
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+
+        .cert-viewer-title-wrap h3 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 16px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .cert-zoom-btn {
+            flex-shrink: 0;
+            padding: 8px 14px;
+            border: 1px solid rgba(255, 255, 255, .28);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, .10);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .cert-zoom-btn:hover {
+            background: #138b98;
+            border-color: #138b98;
+        }
+
+        .cert-viewer-stage {
+            width: 100%;
+            padding: 20px;
+            background: #ebf3f5;
+            border: none;
+            display: block;
+            cursor: zoom-in;
+        }
+
+        .cert-viewer-stage img {
+            width: 100%;
+            max-height: 490px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+            border-radius: 6px;
+            background: #ffffff;
+            box-shadow: 0 10px 26px rgba(9, 47, 61, .14);
+            transition: transform .25s ease;
+        }
+
+        .cert-viewer-stage:hover img {
+            transform: scale(1.015);
+        }
+
+        .cert-viewer-footer {
+            padding: 14px 20px;
+            background: #ffffff;
+            border-top: 1px solid #e1ecef;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .cert-viewer-status {
+            color: #526973;
+            font-size: 12.5px;
+            font-weight: 600;
+        }
+
+        .cert-viewer-status strong {
+            color: #103746;
+        }
+
+        .cert-viewer-link {
+            color: #138b98;
+            font-size: 13px;
+            font-weight: 800;
+            transition: color .2s ease;
+        }
+
+        .cert-viewer-link:hover {
+            color: #092f3d;
+        }
+
+        .cert-btn-primary {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 8px;
+            background: #138b98;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .25s ease;
+        }
+
+        .cert-btn-primary:hover {
+            background: #0b6573;
+        }
+
+        /* Certificate Modal Lightbox */
+        .cert-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: rgba(5, 25, 35, .82);
+            backdrop-filter: blur(4px);
+        }
+
+        .cert-modal.is-open {
+            display: flex;
+        }
+
+        .cert-modal-dialog {
+            position: relative;
+            width: min(820px, 100%);
+            max-height: 92vh;
+            display: flex;
+            flex-direction: column;
+            background: #ffffff;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
+        }
+
+        .cert-modal-header {
+            padding: 14px 20px;
+            background: #092f3d;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .cert-modal-header h3 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .cert-modal-close {
+            width: 34px;
+            height: 34px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, .14);
+            color: #ffffff;
+            font-size: 20px;
+            line-height: 1;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .cert-modal-close:hover {
+            background: #138b98;
+        }
+
+        .cert-modal-body {
+            padding: 18px;
+            overflow-y: auto;
+            background: #edf4f6;
+            text-align: center;
+        }
+
+        .cert-modal-body img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+        }
+
+        .cert-modal-footer {
+            padding: 12px 20px;
+            background: #ffffff;
+            border-top: 1px solid #e1ecef;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        @media (max-width: 1024px) {
+            .cert-showcase {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .certifications-section {
+                padding: 65px 6%;
+            }
+
+            .cert-selector-card {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .cert-selector-logo {
+                width: 155px;
+            }
+
+            .cert-selector-arrow {
+                display: none;
+            }
+
+            .cert-viewer-stage img {
+                max-height: 380px;
+            }
         }
 
         /* =====================================
@@ -1106,6 +1667,15 @@
                 gap: 14px;
             }
 
+            .about-gallery-section {
+                padding: 65px 5%;
+            }
+
+            .about-gallery-grid {
+                grid-template-columns: repeat(2,minmax(0,1fr));
+                gap: 16px;
+            }
+
             footer.main-footer {
                 padding: 38px 6% 20px;
             }
@@ -1147,6 +1717,10 @@
         ===================================== */
 
         @media (max-width: 480px) {
+            .about-gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
             .navbar-logo-img {
                 width: 120px;
             }
@@ -1269,6 +1843,7 @@
                     <a href="/about/#who-we-are">Who We Are</a>
                     <a href="/about/#message-from-management">Message from Management</a>
                     <a href="/about/#our-history">Our History</a>
+                    <a href="/about/#certifications">Certifications</a>
                     <a href="/about/#why-centerline">Why Choose Us</a>
                     <a href="/about/#our-approach">Our Approach</a>
                 </div>
@@ -1333,8 +1908,8 @@
         <div class="company-container">
 
             <div class="company-image">
-                <img src="{% static 'images/Gemini_Generated_Image_29ap3u29ap3u29ap.png' %}"
-                     alt="Centerline Technical Services healthcare infrastructure">
+                <img src="{% static 'images/projects/modular-operating-theater.jpg' %}"
+                     alt="Completed modular operating theater delivered by Centerline Technical Services">
             </div>
 
             <div class="company-content">
@@ -1479,7 +2054,10 @@
                     to address challenges faced by healthcare providers,
                     including outdated infrastructure, compliance with
                     stringent regulations, and the need for advanced,
-                    patient-centric environments.
+                    patient-centric environments. With a vision to support
+                    the healthcare industry through innovative solutions, the
+                    company set out to build a strong foundation for safer,
+                    more efficient, and adaptive healthcare spaces.
                 </p>
 
                 <p>
@@ -1489,23 +2067,29 @@
                     state-of-the-art infection control systems. These
                     solutions help mitigate risks, protect patients and
                     staff, and ensure compliance with stringent health and
-                    safety standards.
+                    safety standards. Recognizing the unique challenges faced
+                    by healthcare providers—such as maintaining optimal air
+                    quality, ensuring reliable power systems, and adapting to
+                    rapidly evolving medical needs—Centerline positioned
+                    itself as a leader in delivering tailored solutions.
                 </p>
 
                 <p>
                     From designing advanced ventilation systems that promote
                     clean, safe air to pioneering modular construction methods
                     for rapid and cost-effective facility development, the
-                    company supports healthcare providers with tailored
-                    solutions across medical gas supply units and hospital
-                    electrical infrastructure.
+                    company has made significant strides in supporting the
+                    healthcare sector. Its expertise in electrical practices
+                    ensures the seamless integration of modern medical
+                    technologies and robust power infrastructure, while its
+                    infection control systems and medical gas supply units
+                    set new standards for safety and reliability.
                 </p>
 
                 <p>
                     Centerline continues to drive innovation and excellence,
                     setting new benchmarks in healthcare infrastructure
-                    services with a commitment to quality, reliability,
-                    and continuous improvement.
+                    services.
                 </p>
 
                 <a href="https://www.centerline.ae/"
@@ -1520,6 +2104,185 @@
         </div>
 
     </section>
+
+
+    <!-- CERTIFICATIONS & ACCREDITATIONS -->
+
+    <section class="certifications-section" id="certifications">
+
+        <div class="certifications-container">
+
+            <div class="certifications-heading">
+                <div class="eyebrow">CERTIFICATIONS &amp; ACCREDITATIONS</div>
+                <h2>Integrated Management System (IMS)</h2>
+                <p>
+                    Centerline Technical Services Co. L.L.C is certified by IMQ Certification
+                    (USCB Accreditation No. 5169) across quality, environmental, and occupational
+                    health &amp; safety management standards.
+                </p>
+            </div>
+
+            <div class="cert-showcase">
+
+                <!-- LEFT: INTERACTIVE ISO SELECTORS + SCOPE -->
+                <div class="cert-left-col">
+
+                    <div class="cert-selector-list" role="tablist" aria-label="ISO Certificates">
+
+                        <button type="button"
+                                class="cert-selector-card iso-9001 is-active"
+                                role="tab"
+                                aria-selected="true"
+                                data-cert-title="ISO 9001:2015 — Quality Management System"
+                                data-cert-no="AE.07.100.9001.4777.0089"
+                                data-cert-validity="Issued: April 22, 2026 · Expires: April 21, 2029"
+                                data-cert-img="{% static 'images/certificates/iso-9001-2015-certificate.png' %}">
+                            <div class="cert-selector-logo">
+                                <img src="{% static 'images/certificates/iso-9001-2015-logo.jpg' %}"
+                                     alt="IMQ and USCB 5169 ISO 9001:2015 Certification Logo">
+                            </div>
+                            <div class="cert-selector-info">
+                                <span class="cert-pill">Quality Management</span>
+                                <h3>ISO 9001:2015</h3>
+                                <div class="cert-selector-subtitle">Quality Management System</div>
+                                <div class="cert-selector-meta">
+                                    <strong>Cert No.:</strong> AE.07.100.9001.4777.0089<br>
+                                    Valid Apr 22, 2026 – Apr 21, 2029
+                                </div>
+                            </div>
+                            <span class="cert-selector-arrow" aria-hidden="true">→</span>
+                        </button>
+
+                        <button type="button"
+                                class="cert-selector-card iso-14001"
+                                role="tab"
+                                aria-selected="false"
+                                data-cert-title="ISO 14001:2015 — Environmental Management System"
+                                data-cert-no="AE.30.200.14001.4778.0089"
+                                data-cert-validity="Issued: April 22, 2026 · Expires: April 21, 2029"
+                                data-cert-img="{% static 'images/certificates/iso-14001-2015-certificate.png' %}">
+                            <div class="cert-selector-logo">
+                                <img src="{% static 'images/certificates/iso-14001-2015-logo.jpg' %}"
+                                     alt="IMQ and USCB 5169 ISO 14001:2015 Certification Logo">
+                            </div>
+                            <div class="cert-selector-info">
+                                <span class="cert-pill">Environmental Management</span>
+                                <h3>ISO 14001:2015</h3>
+                                <div class="cert-selector-subtitle">Environmental Management System</div>
+                                <div class="cert-selector-meta">
+                                    <strong>Cert No.:</strong> AE.30.200.14001.4778.0089<br>
+                                    Valid Apr 22, 2026 – Apr 21, 2029
+                                </div>
+                            </div>
+                            <span class="cert-selector-arrow" aria-hidden="true">→</span>
+                        </button>
+
+                        <button type="button"
+                                class="cert-selector-card iso-45001"
+                                role="tab"
+                                aria-selected="false"
+                                data-cert-title="ISO 45001:2018 — Occupational Health & Safety Management System"
+                                data-cert-no="AE.16.300.45001.4779.0089"
+                                data-cert-validity="Issued: April 22, 2026 · Expires: April 21, 2029"
+                                data-cert-img="{% static 'images/certificates/iso-45001-2018-certificate.png' %}">
+                            <div class="cert-selector-logo">
+                                <img src="{% static 'images/certificates/iso-45001-2018-logo.jpg' %}"
+                                     alt="IMQ and USCB 5169 ISO 45001:2018 Certification Logo">
+                            </div>
+                            <div class="cert-selector-info">
+                                <span class="cert-pill">Health &amp; Safety</span>
+                                <h3>ISO 45001:2018</h3>
+                                <div class="cert-selector-subtitle">Occupational Health &amp; Safety Management</div>
+                                <div class="cert-selector-meta">
+                                    <strong>Cert No.:</strong> AE.16.300.45001.4779.0089<br>
+                                    Valid Apr 22, 2026 – Apr 21, 2029
+                                </div>
+                            </div>
+                            <span class="cert-selector-arrow" aria-hidden="true">→</span>
+                        </button>
+
+                    </div>
+
+                    <div class="cert-scope-box">
+                        <h4>Certified Scope — Centerline Technical Services Co. L.L.C (Abu Dhabi, UAE)</h4>
+                        <p>
+                            Air-conditioning ventilation &amp; air filtration systems installation and maintenance;
+                            medical equipment sales &amp; maintenance; medical engineering sales &amp; services;
+                            electromechanical, electrical transmission &amp; control equipment, electrical fittings,
+                            plumbing &amp; sanitary, false ceiling &amp; light partitions, carpentry, painting, and plaster works.
+                        </p>
+                        <a href="{% static 'certificates/centerline-ims-iso-certificates.pdf' %}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="cert-pdf-download">
+                            Download Combined IMS PDF <span>→</span>
+                        </a>
+                    </div>
+
+                </div>
+
+                <!-- RIGHT: LIVE CERTIFICATE VIEWER -->
+                <div class="cert-viewer-panel">
+
+                    <div class="cert-viewer-header">
+                        <div class="cert-viewer-title-wrap">
+                            <span id="activeCertNo">Hold Cert No.: AE.07.100.9001.4777.0089</span>
+                            <h3 id="activeCertTitle">ISO 9001:2015 — Quality Management System</h3>
+                        </div>
+                        <button type="button" class="cert-zoom-btn" id="certViewerZoomBtn">
+                            Zoom / Full View
+                        </button>
+                    </div>
+
+                    <button type="button"
+                            class="cert-viewer-stage"
+                            id="certViewerStage"
+                            aria-label="Open full screen certificate preview">
+                        <img id="activeCertImg"
+                             src="{% static 'images/certificates/iso-9001-2015-certificate.png' %}"
+                             alt="ISO 9001:2015 — Quality Management System Certificate">
+                    </button>
+
+                    <div class="cert-viewer-footer">
+                        <div class="cert-viewer-status" id="activeCertValidity">
+                            <strong>Issued:</strong> April 22, 2026 &nbsp;·&nbsp; <strong>Expires:</strong> April 21, 2029
+                        </div>
+                        <a href="{% static 'certificates/centerline-ims-iso-certificates.pdf' %}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="cert-viewer-link">
+                            Open Official PDF ↗
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CERTIFICATE PREVIEW MODAL -->
+    <div class="cert-modal" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
+        <div class="cert-modal-dialog">
+            <div class="cert-modal-header">
+                <h3 id="certModalTitle">ISO Certificate</h3>
+                <button type="button" class="cert-modal-close" id="certModalClose" aria-label="Close certificate preview">&times;</button>
+            </div>
+            <div class="cert-modal-body">
+                <img id="certModalImg" src="" alt="Certificate Preview">
+            </div>
+            <div class="cert-modal-footer">
+                <a href="{% static 'certificates/centerline-ims-iso-certificates.pdf' %}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="cert-btn-primary">
+                    Open Full IMS PDF
+                </a>
+            </div>
+        </div>
+    </div>
 
 
     <!-- WHY CHOOSE US -->
@@ -1630,6 +2393,84 @@
     </section>
 
 
+    <!-- INFRASTRUCTURE GALLERY -->
+
+    <section class="about-gallery-section" id="our-work">
+
+        <div class="about-gallery-container">
+
+            <div class="about-gallery-heading">
+                <div class="eyebrow">PROJECT GALLERY</div>
+                <h2>Our Infrastructure in Practice</h2>
+                <p>
+                    Real installations across healthcare ventilation, modular surgical
+                    suites, infection control, medical gas units, and hospital electrical systems.
+                </p>
+            </div>
+
+            <div class="about-gallery-grid">
+
+                <div class="about-gallery-card">
+                    <img src="{% static 'images/projects/hvac-rooftop-ahu.jpg' %}"
+                         alt="Hospital rooftop air handling unit and ductwork">
+                    <div class="about-gallery-caption">
+                        <span>Healthcare HVAC</span>
+                        <h3>Rooftop Air Handling Unit &amp; Ductwork</h3>
+                    </div>
+                </div>
+
+                <div class="about-gallery-card">
+                    <img src="{% static 'images/projects/modular-surgical-suite.jpg' %}"
+                         alt="Modular hospital surgical suite with wall panels and ceiling booms">
+                    <div class="about-gallery-caption">
+                        <span>Modular Construction</span>
+                        <h3>Modular Surgical Suite &amp; Wall Systems</h3>
+                    </div>
+                </div>
+
+                <div class="about-gallery-card">
+                    <img src="{% static 'images/projects/infection-pressure-monitor.jpg' %}"
+                         alt="Hospital differential room pressure monitor">
+                    <div class="about-gallery-caption">
+                        <span>Infection Control</span>
+                        <h3>Room Pressure Monitoring &amp; Isolation</h3>
+                    </div>
+                </div>
+
+                <div class="about-gallery-card">
+                    <img src="{% static 'images/projects/medical-gas-pendants-or.jpg' %}"
+                         alt="Articulated ceiling medical gas pendants in clinical suite">
+                    <div class="about-gallery-caption">
+                        <span>Medical Gas Units</span>
+                        <h3>Articulated Ceiling Pendants &amp; BHUs</h3>
+                    </div>
+                </div>
+
+                <div class="about-gallery-card">
+                    <img src="{% static 'images/projects/electrical-main-switchgear.jpg' %}"
+                         alt="Hospital main electrical switchgear distribution panel">
+                    <div class="about-gallery-caption">
+                        <span>Hospital Electrical</span>
+                        <h3>Main Switchgear &amp; Critical Distribution</h3>
+                    </div>
+                </div>
+
+                <div class="about-gallery-card">
+                    <img src="{% static 'images/projects/modular-nicu-ward.jpg' %}"
+                         alt="Modular hospital NICU clinical bay">
+                    <div class="about-gallery-caption">
+                        <span>Critical Care</span>
+                        <h3>NICU &amp; Multi-Bay Clinical Spaces</h3>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
     <!-- FOOTER -->
 
     <footer class="main-footer">
@@ -1695,7 +2536,7 @@
                 <a href="https://www.inspirezesttechnologies.com/"
                    target="_blank"
                    rel="noopener noreferrer">
-                    InspireZest Technologies
+                    InspireZest Technologies Pvt Ltd
                 </a>
             </div>
 
@@ -1715,10 +2556,13 @@
                 { selector: ".company-content", effect: "from-right" },
                 { selector: ".management-heading, .management-card", effect: "from-up" },
                 { selector: ".history-heading, .history-card", effect: "from-up" },
+                { selector: ".certifications-heading, .cert-left-col, .cert-viewer-panel", effect: "from-up" },
                 { selector: ".section-heading", effect: "from-up" },
                 { selector: ".feature-card", effect: "from-up", stagger: true },
                 { selector: ".approach-container > .eyebrow, .approach-container > h2, .approach-container > p", effect: "from-up" },
                 { selector: ".approach-step", effect: "from-up", stagger: true },
+                { selector: ".about-gallery-heading", effect: "from-up" },
+                { selector: ".about-gallery-card", effect: "from-up", stagger: true },
                 { selector: ".footer-about, .footer-links, .footer-contact", effect: "from-up" }
             ];
 
@@ -1794,6 +2638,71 @@
         });
 
         document.getElementById("current-year").textContent = new Date().getFullYear();
+
+        (function () {
+            const selectorCards = document.querySelectorAll(".cert-selector-card");
+            const activeCertTitle = document.getElementById("activeCertTitle");
+            const activeCertNo = document.getElementById("activeCertNo");
+            const activeCertValidity = document.getElementById("activeCertValidity");
+            const activeCertImg = document.getElementById("activeCertImg");
+            const viewerStage = document.getElementById("certViewerStage");
+            const viewerZoomBtn = document.getElementById("certViewerZoomBtn");
+
+            const modal = document.getElementById("certModal");
+            const modalTitle = document.getElementById("certModalTitle");
+            const modalImg = document.getElementById("certModalImg");
+            const closeBtn = document.getElementById("certModalClose");
+
+            selectorCards.forEach(function (card) {
+                card.addEventListener("click", function () {
+                    selectorCards.forEach(function (c) {
+                        c.classList.remove("is-active");
+                        c.setAttribute("aria-selected", "false");
+                    });
+                    card.classList.add("is-active");
+                    card.setAttribute("aria-selected", "true");
+
+                    activeCertTitle.textContent = card.dataset.certTitle;
+                    activeCertNo.textContent = "Hold Cert No.: " + card.dataset.certNo;
+                    activeCertValidity.textContent = card.dataset.certValidity;
+                    activeCertImg.src = card.dataset.certImg;
+                    activeCertImg.alt = card.dataset.certTitle + " Certificate";
+                });
+            });
+
+            function openCertModal(title, imgSrc) {
+                modalTitle.textContent = title;
+                modalImg.src = imgSrc;
+                modalImg.alt = title;
+                modal.classList.add("is-open");
+                document.body.style.overflow = "hidden";
+            }
+
+            function closeCertModal() {
+                modal.classList.remove("is-open");
+                document.body.style.overflow = "";
+            }
+
+            [viewerStage, viewerZoomBtn].forEach(function (trigger) {
+                trigger.addEventListener("click", function () {
+                    openCertModal(activeCertTitle.textContent, activeCertImg.src);
+                });
+            });
+
+            closeBtn.addEventListener("click", closeCertModal);
+
+            modal.addEventListener("click", function (event) {
+                if (event.target === modal) {
+                    closeCertModal();
+                }
+            });
+
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape" && modal.classList.contains("is-open")) {
+                    closeCertModal();
+                }
+            });
+        })();
     </script>
 
 </body>

@@ -453,9 +453,26 @@
             margin: 34px auto 0;
             padding-top: 18px;
             border-top: 1px solid rgba(255, 255, 255, 0.14);
-            text-align: center;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
             font-size: 13px;
             color: #9fb7bd;
+        }
+
+        .copyright p {
+            margin: 0;
+        }
+
+        .footer-credit a {
+            color: #7dd3d4;
+            font-weight: 700;
+        }
+
+        .footer-credit a:hover {
+            color: #ffffff;
         }
 
         @media (max-width: 1100px) {
@@ -508,6 +525,7 @@
                     <a href="/about/#who-we-are">Who We Are</a>
                     <a href="/about/#message-from-management">Message from Management</a>
                     <a href="/about/#our-history">Our History</a>
+                    <a href="/about/#certifications">Certifications</a>
                     <a href="/about/#why-centerline">Why Choose Us</a>
                     <a href="/about/#our-approach">Our Approach</a>
                 </div>
@@ -551,21 +569,25 @@
             <div class="intro-split">
                 <div class="intro-block">
                     <div class="section-label">What We Do</div>
-                    <h2>Continuous power for critical hospital operations.</h2>
+                    <h2>A critical life-support system engineered never to fail.</h2>
                     <p>
-                        Hospitals cannot afford sudden power drops in operating rooms, ICUs,
-                        labs, or diagnostic areas. Electrical systems must route normal power
-                        safely and switch smoothly to backup sources when needed.
+                        Unlike a standard commercial building, a hospital's electrical system is a
+                        <strong>critical life-support system</strong>. A power outage is not just an
+                        inconvenience; it can directly impact patient survival. Therefore, the entire
+                        system is designed around redundancy and reliability.
                     </p>
                     <p>
-                        Centerline supports electrical planning, switchgear and distribution
-                        integration, testing, commissioning, and ongoing facility maintenance.
+                        A hospital's electrical infrastructure is a multi-layered, redundant, and
+                        rigorously tested system ensuring continuous power to life-saving equipment
+                        under the most extreme circumstances. The design philosophy is not <em>if</em>
+                        a component fails, but <em>when</em> it fails, the next layer of backup is
+                        already in place to take over.
                     </p>
                 </div>
 
                 <div class="featured-photo">
-                    <img src="{% static 'images/hospital-electrical.png' %}" alt="Hospital main electrical distribution panels, emergency power, and UPS cabinets">
-                    <div class="photo-caption">Hospital Main Distribution, Emergency Power &amp; UPS</div>
+                    <img src="{% static 'images/projects/electrical-main-switchgear.jpg' %}" alt="Hospital main electrical distribution panel with protection breakers and relays">
+                    <div class="photo-caption">Hospital Main Distribution Switchgear &amp; Breakers</div>
                 </div>
             </div>
 
@@ -579,59 +601,93 @@
                 <div class="objectives-grid">
                     <div class="objective-card">
                         <div class="objective-num">01</div>
-                        <h3>Uninterrupted Clinical Power</h3>
+                        <h3>Uninterrupted Life-Support Power</h3>
                     </div>
                     <div class="objective-card">
                         <div class="objective-num">02</div>
-                        <h3>Fast Backup Switchover</h3>
+                        <h3>Automatic Transfer (&le;10s Code Target)</h3>
                     </div>
                     <div class="objective-card">
                         <div class="objective-num">03</div>
-                        <h3>Critical Load Protection</h3>
+                        <h3>Microshock Hazard Prevention</h3>
                     </div>
                     <div class="objective-card">
                         <div class="objective-num">04</div>
-                        <h3>Safe Panel &amp; Cable Routing</h3>
+                        <h3>Continuous Isolated Monitoring</h3>
                     </div>
                     <div class="objective-card">
                         <div class="objective-num">05</div>
-                        <h3>Department-Ready Capacity</h3>
+                        <h3>Layered Backup Redundancy</h3>
                     </div>
                 </div>
             </div>
 
-            <!-- CAPABILITIES -->
+            <!-- KEY COMPONENTS -->
             <div class="capabilities-block">
-                <div class="section-label">How It Works</div>
-                <h2>Power Distribution &amp; Backup Capabilities</h2>
+                <div class="section-label">Key Components of the System</div>
+                <h2>A Layered System of Hospital Power Backups</h2>
 
                 <div class="capabilities-grid">
                     <div class="capability-card">
-                        <h3>Main &amp; Critical Load Distribution</h3>
+                        <h3>1. Normal Power Source</h3>
                         <p>
-                            Structured main switchboards and distribution panels sized to separate
-                            essential clinical circuits from general facility loads.
+                            The primary electricity feed from the local utility grid, routed through
+                            structured main switchboards and distribution panels to separate essential
+                            clinical circuits from general facility loads.
                         </p>
                     </div>
                     <div class="capability-card">
-                        <h3>Automatic Transfer &amp; Generators</h3>
+                        <h3>2. Automatic Transfer Switches (ATS)</h3>
                         <p>
-                            Fast transfer switching (&le;10s transfer targets) paired with standby
-                            generators to restore power quickly during utility outages.
+                            The brain of the backup system. ATS units constantly monitor normal power
+                            and, if it fails, automatically and seamlessly (within 10 seconds as required
+                            by code) switch the load to the emergency source.
                         </p>
                     </div>
                     <div class="capability-card">
-                        <h3>UPS &amp; Battery Backup Systems</h3>
+                        <h3>3. Emergency Power: Generators &amp; UPS</h3>
                         <p>
-                            Uninterruptible power supply and battery banks that bridge sensitive
-                            medical equipment and monitoring systems with zero break in power.
+                            Standby generators for sustained outage coverage paired with Uninterruptible
+                            Power Supply (UPS) battery systems to bridge critical medical devices and
+                            monitoring equipment with zero break in power.
                         </p>
                     </div>
                     <div class="capability-card">
-                        <h3>Coordinated Facility Integration</h3>
+                        <h3>4. Coordinated Facility Integration</h3>
                         <p>
                             Aligns electrical panels, cable trays, and clinical room outlets with
                             hospital HVAC, modular buildouts, and medical gas layouts.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SPECIALIZED SYSTEMS -->
+            <div class="capabilities-block">
+                <div class="section-label">Specialized Clinical Protection</div>
+                <h2>Hospital-Grade Grounding &amp; Isolated Power Systems</h2>
+
+                <div class="capabilities-grid">
+                    <div class="capability-card">
+                        <h3>Grounding (Technical / Patient Care Grounding)</h3>
+                        <p>
+                            Perhaps the most critical aspect of hospital safety. Hospitals use a
+                            separate, ultra-low impedance &ldquo;Technical Ground&rdquo; or &ldquo;Patient Care
+                            Grounding&rdquo; system so all exposed metal surfaces and equipment stay at the
+                            same electrical potential—preventing <strong>microshock hazard</strong>, a tiny,
+                            imperceptible current that could be fatal to a patient with a direct cardiac
+                            connection (such as a catheter).
+                        </p>
+                    </div>
+                    <div class="capability-card">
+                        <h3>Isolated Power Systems (IPS) &amp; Line Isolation Monitor</h3>
+                        <p>
+                            Used in wet clinical locations (ORs, Cath Labs, ICUs) where leakage current
+                            risk is high. An IPS uses an isolation transformer to decouple the power
+                            circuit from ground, while a <strong>Line Isolation Monitor (LIM)</strong>
+                            continuously checks system integrity and alarms if excessive leakage is
+                            detected—indicating a potential hazard <strong>without shutting off power</strong>
+                            during surgery.
                         </p>
                     </div>
                 </div>
@@ -644,12 +700,20 @@
 
                 <div class="gallery-grid">
                     <div class="gallery-card">
-                        <img src="{% static 'images/hospital-electrical.png' %}" alt="Hospital main switchboard and emergency power distribution panels">
-                        <div class="gallery-caption">Main Switchgear &amp; Emergency Power</div>
+                        <img src="{% static 'images/projects/electrical-ips-cabinets.jpg' %}" alt="Hospital Isolated Power Supply (IPS) cabinets and wall distribution panel">
+                        <div class="gallery-caption">Isolated Power Supply (IPS) Cabinets</div>
                     </div>
                     <div class="gallery-card">
-                        <img src="{% static 'images/hospital-electrical.png' %}" alt="UPS cabinets, battery banks, and electrical monitoring station">
-                        <div class="gallery-caption">UPS, Battery Backup &amp; System Monitoring</div>
+                        <img src="{% static 'images/projects/electrical-vfd-drives.jpg' %}" alt="Variable Frequency Drive (VFD) units and control relays inside electrical cabinet">
+                        <div class="gallery-caption">Variable Frequency Drive (VFD) &amp; Control Panel</div>
+                    </div>
+                    <div class="gallery-card">
+                        <img src="{% static 'images/projects/electrical-sub-panels.jpg' %}" alt="Wall-mounted hospital sub-distribution electrical panels and isolators">
+                        <div class="gallery-caption">Sub-Distribution &amp; Isolator Panels</div>
+                    </div>
+                    <div class="gallery-card">
+                        <img src="{% static 'images/projects/electrical-cable-termination.jpg' %}" alt="Structured multi-core power and control cable routing to electrical panel">
+                        <div class="gallery-caption">Structured Power &amp; Control Cabling</div>
                     </div>
                 </div>
             </div>
@@ -694,7 +758,15 @@
             </div>
         </div>
         <div class="copyright">
-            © <span id="current-year"></span> Centerline Technical Services Co. LLC. All Rights Reserved.
+            <p>© <span id="current-year"></span> Centerline Technical Services Co. LLC. All Rights Reserved.</p>
+            <div class="footer-credit">
+                Designed and Developed by
+                <a href="https://www.inspirezesttechnologies.com/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    InspireZest Technologies Pvt Ltd
+                </a>
+            </div>
         </div>
     </footer>
 

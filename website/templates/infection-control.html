@@ -453,9 +453,26 @@
             margin: 34px auto 0;
             padding-top: 18px;
             border-top: 1px solid rgba(255, 255, 255, 0.14);
-            text-align: center;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
             font-size: 13px;
             color: #9fb7bd;
+        }
+
+        .copyright p {
+            margin: 0;
+        }
+
+        .footer-credit a {
+            color: #7dd3d4;
+            font-weight: 700;
+        }
+
+        .footer-credit a:hover {
+            color: #ffffff;
         }
 
         @media (max-width: 1100px) {
@@ -508,6 +525,7 @@
                     <a href="/about/#who-we-are">Who We Are</a>
                     <a href="/about/#message-from-management">Message from Management</a>
                     <a href="/about/#our-history">Our History</a>
+                    <a href="/about/#certifications">Certifications</a>
                     <a href="/about/#why-centerline">Why Choose Us</a>
                     <a href="/about/#our-approach">Our Approach</a>
                 </div>
@@ -551,21 +569,23 @@
             <div class="intro-split">
                 <div class="intro-block">
                     <div class="section-label">What We Do</div>
-                    <h2>Multi-layered protection for critical clinical rooms.</h2>
+                    <h2>Multi-layered protection to break the chain of infection.</h2>
                     <p>
-                        Preventing hospital-acquired infections takes more than routine cleaning—it
-                        starts with how rooms are built, sealed, ventilated, and equipped.
+                        Infection control infrastructure is not a single entity, but a complex,
+                        multi-layered system integrating physical design, engineering, equipment,
+                        protocols, and human resources. Its goal is to break the chain of
+                        infection and protect patients, staff, and visitors.
                     </p>
                     <p>
-                        Centerline delivers JCI-aligned isolation rooms, protective environments,
-                        hygienic wall and floor finishes, and dedicated handwashing stations
-                        designed around strict hospital safety standards.
+                        Centerline delivers JCI-aligned patient room designs, isolation and
+                        protective suites, hygienic seamless surfaces, water safety, UV disinfection,
+                        and smart monitoring technologies built around strict healthcare safety standards.
                     </p>
                 </div>
 
                 <div class="featured-photo">
-                    <img src="{% static 'images/infection-control.png' %}" alt="Hospital isolation room with ceiling air diffusers, hygienic walls, and handwashing sink">
-                    <div class="photo-caption">Clinical Isolation Suite &amp; Hygienic Room Design</div>
+                    <img src="{% static 'images/projects/infection-pressure-monitor.jpg' %}" alt="Digital room differential pressure monitor showing positive pressure status">
+                    <div class="photo-caption">Differential Room Pressure Monitor (Positive / Negative Control)</div>
                 </div>
             </div>
 
@@ -579,59 +599,96 @@
                 <div class="objectives-grid">
                     <div class="objective-card">
                         <div class="objective-num">01</div>
-                        <h3>Contain Airborne Germs</h3>
+                        <h3>Contain Airborne Pathogens</h3>
                     </div>
                     <div class="objective-card">
                         <div class="objective-num">02</div>
-                        <h3>Shield Vulnerable Patients</h3>
+                        <h3>Shield Immunocompromised Patients</h3>
                     </div>
                     <div class="objective-card">
                         <div class="objective-num">03</div>
-                        <h3>Support Easy Sanitization</h3>
+                        <h3>Non-Porous &amp; Antimicrobial Surfaces</h3>
                     </div>
                     <div class="objective-card">
                         <div class="objective-num">04</div>
-                        <h3>Improve Hand Hygiene Access</h3>
+                        <h3>Water Safety &amp; UV Disinfection</h3>
                     </div>
                     <div class="objective-card">
                         <div class="objective-num">05</div>
-                        <h3>Meet Hospital Compliance</h3>
+                        <h3>JCI-Aligned Room Compliance</h3>
                     </div>
                 </div>
             </div>
 
             <!-- CAPABILITIES -->
             <div class="capabilities-block">
-                <div class="section-label">How It Works</div>
-                <h2>Infection Prevention Features &amp; Controls</h2>
+                <div class="section-label">Multi-Layered Controls</div>
+                <h2>Infection Prevention Features &amp; Systems</h2>
 
                 <div class="capabilities-grid">
                     <div class="capability-card">
-                        <h3>Airborne Infection Isolation Rooms (AIIR)</h3>
+                        <h3>Patient Room Design (JCI Requirements)</h3>
                         <p>
-                            Sealed isolation suites with high air-change rates (&ge;12 ACH) and
-                            controlled inward airflow to keep airborne pathogens contained.
+                            Architectural room layouts engineered to curb cross-contamination,
+                            complete with dedicated hand hygiene sinks and hands-free sensor-activated
+                            or foot-pedal fixtures to prevent recontamination.
+                        </p>
+                    </div>
+                    <div class="capability-card">
+                        <h3>Negative Pressure Rooms (AIIRs)</h3>
+                        <p>
+                            Airborne Infection Isolation Rooms for tuberculosis, measles, or COVID-19:
+                            negative pressure (air flows into the room from the corridor), &ge;12 air
+                            changes per hour (ACH), and HEPA-filtered exhaust to the outside or
+                            recirculated after HEPA filtration.
                         </p>
                     </div>
                     <div class="capability-card">
                         <h3>Protective Environment (PE) Rooms</h3>
                         <p>
-                            Clean, positive-pressure rooms with filtered air supply to protect
-                            immunocompromised patients during recovery.
+                            For highly immunocompromised patients (e.g., bone marrow transplant):
+                            positive pressure (air flows out of the room to the corridor), HEPA-filtered
+                            supply air, and sealed rooms to maintain pressure differentials.
                         </p>
                     </div>
                     <div class="capability-card">
-                        <h3>Non-Porous Surfaces &amp; Antimicrobial Fixtures</h3>
+                        <h3>Uni-Directional Airflow &amp; Seamless Surfaces</h3>
                         <p>
-                            Seamless, easy-to-disinfect wall and floor finishes paired with
-                            copper-alloy touchpoints that help limit surface bacteria.
+                            Controlled clean-to-dirty airflow in ORs, ICUs, and procedural suites,
+                            paired with non-porous epoxy resin floors, solid-surface counters, and
+                            copper-alloy high-touch items (bedrails, IV poles, door handles).
                         </p>
                     </div>
                     <div class="capability-card">
-                        <h3>Hand Hygiene Stations &amp; Observation Layouts</h3>
+                        <h3>Water Safety Systems (Legionella Prevention)</h3>
                         <p>
-                            Dedicated clinical sinks, soap dispensers, and clear observation
-                            windows that support safe staff workflows.
+                            Water management plans incorporating routine flushing, temperature control,
+                            and copper-silver ionization or chlorine dioxide systems to prevent biofilm
+                            and bacterial growth.
+                        </p>
+                    </div>
+                    <div class="capability-card">
+                        <h3>Ultraviolet (UV-C) Disinfection Systems</h3>
+                        <p>
+                            UV-C robots used after terminal cleaning in operating and patient rooms to
+                            decontaminate surfaces and air by damaging microbial DNA, alongside UV-C in
+                            HVAC units to disinfect circulating air.
+                        </p>
+                    </div>
+                    <div class="capability-card">
+                        <h3>Needlestick &amp; Sharps Injury Prevention</h3>
+                        <p>
+                            Integration of safety-engineered clinical workflows, supporting
+                            self-sheathing needles, retractable scalpels, and strategically placed
+                            sharps disposal stations.
+                        </p>
+                    </div>
+                    <div class="capability-card">
+                        <h3>Electronic Monitoring, RTLS &amp; Telehealth</h3>
+                        <p>
+                            Sensor-based Electronic Hand Hygiene Monitoring, Real-Time Location Systems
+                            (RTLS) for equipment cleaning status and exposure tracing, and Telehealth
+                            capabilities for isolated patients to conserve PPE.
                         </p>
                     </div>
                 </div>
@@ -644,12 +701,12 @@
 
                 <div class="gallery-grid">
                     <div class="gallery-card">
-                        <img src="{% static 'images/infection-control.png' %}" alt="Clinical isolation room with filtered ceiling diffusers and seamless flooring">
-                        <div class="gallery-caption">Sealed Isolation Room &amp; Ceiling Filtration</div>
+                        <img src="{% static 'images/projects/infection-hepa-module.jpg' %}" alt="Ceiling-mounted HEPA filtration and perforated laminar diffuser module">
+                        <div class="gallery-caption">Ceiling-Mounted HEPA Filtration Module</div>
                     </div>
                     <div class="gallery-card">
-                        <img src="{% static 'images/infection-control.png' %}" alt="Hygienic clinical room with handwashing sink and monitoring equipment">
-                        <div class="gallery-caption">Hygienic Surfaces &amp; Hand Hygiene Stations</div>
+                        <img src="{% static 'images/projects/infection-exhaust-units.jpg' %}" alt="Dedicated rooftop exhaust air units supporting isolation room ventilation">
+                        <div class="gallery-caption">Dedicated Isolation Exhaust Air Units</div>
                     </div>
                 </div>
             </div>
@@ -694,7 +751,15 @@
             </div>
         </div>
         <div class="copyright">
-            © <span id="current-year"></span> Centerline Technical Services Co. LLC. All Rights Reserved.
+            <p>© <span id="current-year"></span> Centerline Technical Services Co. LLC. All Rights Reserved.</p>
+            <div class="footer-credit">
+                Designed and Developed by
+                <a href="https://www.inspirezesttechnologies.com/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    InspireZest Technologies Pvt Ltd
+                </a>
+            </div>
         </div>
     </footer>
 

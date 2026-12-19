@@ -327,6 +327,99 @@
             color: #9de5e9;
         }
 
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .social-link svg {
+            width: 17px;
+            height: 17px;
+            flex-shrink: 0;
+        }
+
+        .map-pin-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #9de5e9 !important;
+            font-weight: 700;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .map-pin-link:hover {
+            color: #ffffff !important;
+            text-decoration: underline;
+        }
+
+        .contact-map-section {
+            padding: 0 7% 70px;
+            background: linear-gradient(120deg, #062b39, #084857);
+        }
+
+        .contact-map-card {
+            width: 100%;
+            max-width: 1500px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.10);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(205, 239, 242, 0.3);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(0, 20, 30, 0.22);
+        }
+
+        .contact-map-header {
+            padding: 18px 26px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .contact-map-header h2 {
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .contact-map-header p {
+            color: #cde3e8;
+            font-size: 13.5px;
+            margin-top: 3px;
+        }
+
+        .contact-map-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 10px 18px;
+            border-radius: 8px;
+            background: #20a8b8;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 800;
+            transition: background 0.25s ease, transform 0.25s ease;
+        }
+
+        .contact-map-btn:hover {
+            background: #168c9c;
+            transform: translateY(-2px);
+        }
+
+        .contact-map-frame {
+            width: 100%;
+            height: 360px;
+            border: 0;
+            display: block;
+        }
+
         /* FOOTER */
 
         footer.main-footer {
@@ -825,6 +918,7 @@
                         <a href="/about/#who-we-are">Who We Are</a>
                         <a href="/about/#message-from-management">Message from Management</a>
                         <a href="/about/#our-history">Our History</a>
+                        <a href="/about/#certifications">Certifications</a>
                         <a href="/about/#why-centerline">Why Choose Us</a>
                         <a href="/about/#our-approach">Our Approach</a>
                     </div>
@@ -897,6 +991,19 @@
                     <p>Zahiya Area</p>
 
                     <p>
+                        <a href="https://www.google.com/maps?q=24.49607276916504,54.38163375854492&z=17&hl=en"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="map-pin-link">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            View on Google Maps (24°29'45.9&quot;N 54°22'53.9&quot;E)
+                        </a>
+                    </p>
+
+                    <p>
                         <a href="tel:+971505204975">+971 50 520 4975</a>
                     </p>
 
@@ -945,10 +1052,53 @@
                     </p>
                 </div>
 
+                <div class="contact-item">
+                    <h3>INSTAGRAM</h3>
+
+                    <p>
+                        <a href="https://www.instagram.com/centerlin_e?igsh=c2h0bmdlNTN5YzV4&utm_source=qr"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="social-link">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                            @centerlin_e
+                        </a>
+                    </p>
+                </div>
+
             </div>
 
         </div>
 
+    </section>
+
+    <!-- ABU DHABI LOCATION MAP -->
+
+    <section class="contact-map-section" aria-label="Abu Dhabi Office Location Map">
+        <div class="contact-map-card">
+            <div class="contact-map-header">
+                <div>
+                    <h2>Abu Dhabi Office Location</h2>
+                    <p>Zahiya Area, Abu Dhabi, UAE · 24°29'45.9&quot;N 54°22'53.9&quot;E</p>
+                </div>
+                <a href="https://www.google.com/maps?q=24.49607276916504,54.38163375854492&z=17&hl=en"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="contact-map-btn">
+                    Open in Google Maps ↗
+                </a>
+            </div>
+            <iframe class="contact-map-frame"
+                    title="Centerline Technical Services Co. LLC — Abu Dhabi Location"
+                    src="https://maps.google.com/maps?q=24.49607276916504,54.38163375854492&z=17&hl=en&output=embed"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen></iframe>
+        </div>
     </section>
 
     <!-- FOOTER -->
@@ -1013,6 +1163,20 @@
                     </a>
                 </p>
 
+                <p>
+                    <a href="https://www.instagram.com/centerlin_e?igsh=c2h0bmdlNTN5YzV4&utm_source=qr"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="social-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                        @centerlin_e
+                    </a>
+                </p>
+
             </div>
 
         </div>
@@ -1031,7 +1195,7 @@
                 <a href="https://www.inspirezesttechnologies.com/"
                    target="_blank"
                    rel="noopener noreferrer">
-                    InspireZest Technologies
+                    InspireZest Technologies Pvt Ltd
                 </a>
             </div>
 
