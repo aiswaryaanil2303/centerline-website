@@ -1,0 +1,83 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Overview{% endblock %}
+{% block page_title %}Centerline Website Overview{% endblock %}
+
+{% block content %}
+<div class="dash-stats">
+    <div class="dash-stat-card">
+        <span>Enquiries</span>
+        <strong>{{ stats.enquiries_total }}</strong>
+        <small>{{ stats.enquiries_new }} new</small>
+    </div>
+    <div class="dash-stat-card">
+        <span>Clients</span>
+        <strong>{{ stats.clients }}</strong>
+        <small>Active partners</small>
+    </div>
+    <div class="dash-stat-card">
+        <span>Services</span>
+        <strong>{{ stats.services }}</strong>
+        <small>Core divisions</small>
+    </div>
+    <div class="dash-stat-card">
+        <span>Certificates</span>
+        <strong>{{ stats.certificates }}</strong>
+        <small>ISO accredited</small>
+    </div>
+    <div class="dash-stat-card">
+        <span>Gallery Photos</span>
+        <strong>{{ stats.gallery }}</strong>
+        <small>Published</small>
+    </div>
+</div>
+
+<div class="dash-panel">
+    <div class="dash-panel-header">
+        <h2>Recent Enquiries</h2>
+        <a href="{% url 'dashboard_enquiries' %}" class="dash-btn dash-btn-sm dash-btn-outline">View All Enquiries →</a>
+    </div>
+
+    {% if recent_enquiries %}
+    <div class="dash-table-wrap">
+        <table class="dash-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email / Phone</th>
+                    <th>Service</th>
+                    <th>Message</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in recent_enquiries %}
+                <tr>
+                    <td><strong>{{ item.name }}</strong>{% if item.organization %}<br><small style="color:#627780">{{ item.organization }}</small>{% endif %}</td>
+                    <td>{{ item.email }}{% if item.phone %}<br><small>{{ item.phone }}</small>{% endif %}</td>
+                    <td>{{ item.service_interest|default:"General" }}</td>
+                    <td style="max-width:260px;">{{ item.message|truncatechars:90 }}</td>
+                    <td>
+                        <form method="post" action="{% url 'dashboard_enquiries' %}" style="display:flex;gap:6px;align-items:center;">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="status">
+                            <input type="hidden" name="enquiry_id" value="{{ item.pk }}">
+                            <input type="hidden" name="next" value="{% url 'dashboard_overview' %}">
+                            <select name="status" class="dash-input" style="padding:5px 8px;width:auto;" onchange="this.form.submit()">
+                                {% for val, label in status_choices %}
+                                    <option value="{{ val }}" {% if item.status == val %}selected{% endif %}>{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                        </form>
+                    </td>
+                    <td>{{ item.created_at|date:"M d, Y" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <p style="color:#627780;font-size:14px;">No enquiries submitted yet. Submissions from <code>/contact/</code> will appear here.</p>
+    {% endif %}
+</div>
+{% endblock %}

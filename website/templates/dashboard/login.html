@@ -1,0 +1,141 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | Centerline Technical Services Co. LLC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(125deg, #062b39 0%, #094252 55%, #0c5d6a 100%);
+            color: #123746;
+        }
+        .login-card {
+            width: min(440px, 100%);
+            padding: 36px 34px;
+            border-radius: 18px;
+            background: #ffffff;
+            box-shadow: 0 24px 60px rgba(3, 22, 30, 0.35);
+            border-top: 5px solid #138b98;
+        }
+        .login-logo {
+            width: 175px;
+            max-height: 58px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto 20px;
+        }
+        .login-eyebrow {
+            text-align: center;
+            color: #138b98;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+        .login-title {
+            text-align: center;
+            font-family: 'Manrope', sans-serif;
+            font-size: 24px;
+            font-weight: 800;
+            color: #103746;
+            margin-bottom: 24px;
+        }
+        .login-error {
+            margin-bottom: 16px;
+            padding: 12px 14px;
+            border-radius: 8px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #b91c1c;
+            font-size: 13.5px;
+            font-weight: 600;
+        }
+        .field-group { margin-bottom: 16px; }
+        .field-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #183b48;
+        }
+        .field-group input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #c9dee2;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            color: #103746;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .field-group input:focus {
+            border-color: #138b98;
+            box-shadow: 0 0 0 3px rgba(19, 139, 152, 0.14);
+        }
+        .login-btn {
+            width: 100%;
+            padding: 13px 18px;
+            margin-top: 6px;
+            border: none;
+            border-radius: 8px;
+            background: #138b98;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+        .login-btn:hover { background: #0b6573; transform: translateY(-1px); }
+        .back-link {
+            display: block;
+            margin-top: 18px;
+            text-align: center;
+            color: #5b737c;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .back-link:hover { color: #138b98; }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <img src="{% static 'images/centerline-logo-transparent.png' %}" alt="Centerline Technical Services" class="login-logo">
+        <div class="login-eyebrow">CONTROL PANEL</div>
+        <h1 class="login-title">Sign in to Dashboard</h1>
+
+        {% if error %}
+            <div class="login-error" role="alert">{{ error }}</div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+            <div class="field-group">
+                <label for="id_username">Username</label>
+                <input id="id_username" name="username" type="text" required autofocus autocomplete="username" placeholder="Enter admin username">
+            </div>
+            <div class="field-group">
+                <label for="id_password">Password</label>
+                <input id="id_password" name="password" type="password" required autocomplete="current-password" placeholder="Enter password">
+            </div>
+            <button type="submit" class="login-btn">Sign In →</button>
+        </form>
+
+        <a href="/" class="back-link">← Back to Centerline Website</a>
+    </div>
+</body>
+</html>

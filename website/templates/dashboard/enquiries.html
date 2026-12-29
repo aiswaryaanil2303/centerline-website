@@ -1,0 +1,70 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Enquiries{% endblock %}
+{% block page_title %}Contact Enquiries{% endblock %}
+
+{% block content %}
+<div class="dash-panel">
+    <div class="dash-panel-header" style="flex-wrap:wrap;">
+        <h2>Inbound Enquiries</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a href="{% url 'dashboard_enquiries' %}" class="dash-btn dash-btn-sm {% if not status_filter %}dash-btn{% else %}dash-btn-outline{% endif %}">All</a>
+            {% for val, label in status_choices %}
+                <a href="?status={{ val }}" class="dash-btn dash-btn-sm {% if status_filter == val %}dash-btn{% else %}dash-btn-outline{% endif %}">{{ label }}</a>
+            {% endfor %}
+        </div>
+    </div>
+
+    {% if enquiries %}
+    <div class="dash-table-wrap">
+        <table class="dash-table">
+            <thead>
+                <tr>
+                    <th>Contact</th>
+                    <th>Service</th>
+                    <th>Message</th>
+                    <th>Status</th>
+                    <th>Received</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in enquiries %}
+                <tr>
+                    <td>
+                        <strong>{{ item.name }}</strong>
+                        {% if item.organization %}<br><small style="color:#627780">{{ item.organization }}</small>{% endif %}
+                        <br><small>{{ item.email }}{% if item.phone %} · {{ item.phone }}{% endif %}</small>
+                    </td>
+                    <td>{{ item.service_interest|default:"General" }}</td>
+                    <td style="max-width:340px;">{{ item.message }}</td>
+                    <td>
+                        <form method="post" style="display:inline;">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="status">
+                            <input type="hidden" name="enquiry_id" value="{{ item.pk }}">
+                            <select name="status" class="dash-input" style="padding:5px 8px;width:auto;" onchange="this.form.submit()">
+                                {% for val, label in status_choices %}
+                                    <option value="{{ val }}" {% if item.status == val %}selected{% endif %}>{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                        </form>
+                    </td>
+                    <td>{{ item.created_at|date:"M d, Y H:i" }}</td>
+                    <td>
+                        <form method="post" onsubmit="return confirm('Delete this enquiry?');">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="delete">
+                            <input type="hidden" name="enquiry_id" value="{{ item.pk }}">
+                            <button type="submit" class="dash-btn dash-btn-sm dash-btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <p style="color:#627780;font-size:14px;">No enquiries found for this filter.</p>
+    {% endif %}
+</div>
+{% endblock %}

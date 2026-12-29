@@ -774,112 +774,21 @@
             </div>
 
             <div class="solutions-grid">
-
-                <!-- Healthcare HVAC -->
+                {% for svc in services %}
                 <div class="solution-card">
-                    <img src="{% static 'images/projects/hvac-rooftop-ahu.jpg' %}"
-                         alt="Hospital rooftop air handling unit and ductwork"
+                    <img src="{{ svc.image_url }}"
+                         alt="{{ svc.title }}"
                          class="solution-card-img">
-                    <h3>Healthcare HVAC Systems</h3>
-                    <p>
-                        Controlled air supply, filtration, and room pressure to
-                        protect patients, staff, visitors, and surrounding spaces.
-                    </p>
+                    <h3>{{ svc.title }}</h3>
+                    <p>{{ svc.solutions_summary|default:svc.short_description }}</p>
 
                     <div class="solution-tags">
-                        <span>Positive &amp; negative pressure</span>
-                        <span>HEPA filtration</span>
-                        <span>Laminar flow</span>
-                        <span>Pressure monitoring</span>
+                        {% for tag in svc.solutions_tags %}
+                        <span>{{ tag }}</span>
+                        {% endfor %}
                     </div>
                 </div>
-
-                <!-- Healthcare Modular Construction -->
-                <div class="solution-card">
-                    <img src="{% static 'images/projects/modular-operating-theater.jpg' %}"
-                         alt="Completed modular healthcare operating theater"
-                         class="solution-card-img">
-                    <h3>Healthcare Modular Construction</h3>
-                    <p>
-                        Organized modular buildouts for patient towers, emergency
-                        and urgent care, imaging suites, BSL-2 labs, pharmacies,
-                        surgical suites, clinics, and temporary spaces.
-                    </p>
-
-                    <div class="solution-tags">
-                        <span>Patient towers</span>
-                        <span>ED &amp; urgent care</span>
-                        <span>Imaging suites</span>
-                        <span>BSL-2 labs</span>
-                        <span>Pharmacies</span>
-                        <span>Surgical suites</span>
-                        <span>Clinical &amp; admin</span>
-                        <span>Temporary facilities</span>
-                    </div>
-                </div>
-
-                <!-- Infection Control -->
-                <div class="solution-card">
-                    <img src="{% static 'images/projects/infection-pressure-monitor.jpg' %}"
-                         alt="Hospital room differential pressure monitor for infection control"
-                         class="solution-card-img">
-                    <h3>Infection Control Systems</h3>
-                    <p>
-                        JCI-aligned patient rooms, AIIR and protective rooms,
-                        hands-free hand hygiene sinks, and easy-to-clean
-                        non-porous and copper-alloy surfaces.
-                    </p>
-
-                    <div class="solution-tags">
-                        <span>AIIR (negative pressure)</span>
-                        <span>PE rooms (positive pressure)</span>
-                        <span>Hands-free sinks</span>
-                        <span>Non-porous surfaces</span>
-                        <span>Copper-alloy touchpoints</span>
-                    </div>
-                </div>
-
-                <!-- Medical Gas & Pendants -->
-                <div class="solution-card">
-                    <img src="{% static 'images/projects/medical-gas-bhu-bed.jpg' %}"
-                         alt="Overhead hospital bed head unit with medical gas outlets and patient monitor"
-                         class="solution-card-img">
-                    <h3>Medical Gas Supply Units (BHU &amp; Pendants)</h3>
-                    <p>
-                        Bed head units and ceiling pendants that keep medical gases,
-                        power, data, and lighting neat and accessible at the bed
-                        or procedure table.
-                    </p>
-
-                    <div class="solution-tags">
-                        <span>O₂ &amp; Vacuum</span>
-                        <span>Medical Air</span>
-                        <span>N₂ &amp; N₂O</span>
-                        <span>AGSS &amp; CO₂</span>
-                        <span>Power, data &amp; lighting</span>
-                        <span>Clear floor space</span>
-                    </div>
-                </div>
-
-                <!-- Hospital Electrical -->
-                <div class="solution-card">
-                    <img src="{% static 'images/projects/electrical-main-switchgear.jpg' %}"
-                         alt="Hospital main electrical switchgear and power distribution panel"
-                         class="solution-card-img">
-                    <h3>Hospital Electrical System</h3>
-                    <p>
-                        Layered power distribution and backup systems so critical
-                        medical equipment stays running during utility outages.
-                    </p>
-
-                    <div class="solution-tags">
-                        <span>Normal power</span>
-                        <span>Automatic transfer (ATS)</span>
-                        <span>Generators</span>
-                        <span>UPS backup</span>
-                    </div>
-                </div>
-
+                {% endfor %}
             </div>
         </div>
     </section>

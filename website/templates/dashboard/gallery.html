@@ -1,0 +1,73 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Project Gallery{% endblock %}
+{% block page_title %}Manage Project Gallery{% endblock %}
+
+{% block content %}
+<div class="dash-split">
+    <div class="dash-panel">
+        <div class="dash-panel-header">
+            <h2>Gallery Photos ({{ items|length }})</h2>
+        </div>
+        <div class="dash-table-wrap">
+            <table class="dash-table">
+                <thead>
+                    <tr>
+                        <th>Photo</th>
+                        <th>Title &amp; Category</th>
+                        <th>About Page</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                    <tr>
+                        <td><img src="{{ item.image_url }}" alt="{{ item.title }}" class="dash-thumb"></td>
+                        <td><strong>{{ item.title }}</strong><br><small style="color:#627780">{{ item.category_label }}</small></td>
+                        <td>
+                            {% if item.show_on_about %}<span class="dash-badge">Shown</span>
+                            {% else %}<span class="dash-badge is-inactive">Service Only</span>{% endif %}
+                        </td>
+                        <td style="white-space:nowrap;">
+                            <a href="?edit={{ item.pk }}" class="dash-btn dash-btn-sm dash-btn-outline">Edit</a>
+                            <form method="post" style="display:inline;" onsubmit="return confirm('Delete this photo?');">
+                                {% csrf_token %}
+                                <input type="hidden" name="action" value="delete">
+                                <input type="hidden" name="item_id" value="{{ item.pk }}">
+                                <button type="submit" class="dash-btn dash-btn-sm dash-btn-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="dash-panel">
+        <div class="dash-panel-header">
+            <h2>{% if editing_obj %}Edit Gallery Item{% else %}Add Gallery Photo{% endif %}</h2>
+            {% if editing_obj %}
+                <a href="{% url 'dashboard_gallery' %}" class="dash-btn dash-btn-sm dash-btn-outline">+ New</a>
+            {% endif %}
+        </div>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {% if editing_obj %}<input type="hidden" name="item_id" value="{{ editing_obj.pk }}">{% endif %}
+            {% for field in form %}
+                {% if field.field.widget.input_type == "checkbox" %}
+                    <label class="dash-checkbox-row">{{ field }} {{ field.label }}</label>
+                {% else %}
+                    <div class="dash-form-group">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}<small style="color:#b91c1c">{{ field.errors.0 }}</small>{% endif %}
+                    </div>
+                {% endif %}
+            {% endfor %}
+            <button type="submit" class="dash-btn" style="width:100%;">
+                {% if editing_obj %}Save Photo{% else %}Add Photo{% endif %}
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Services{% endblock %}
+{% block page_title %}Manage Services{% endblock %}
+
+{% block content %}
+<div class="dash-split">
+    <div class="dash-panel">
+        <div class="dash-panel-header">
+            <h2>Core Services ({{ items|length }})</h2>
+        </div>
+        <div class="dash-table-wrap">
+            <table class="dash-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Service</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                    <tr>
+                        <td>{{ item.order }}</td>
+                        <td><strong>{{ item.title }}</strong><br><small style="color:#627780">/services/{{ item.slug }}/</small></td>
+                        <td>
+                            {% if item.is_active %}<span class="dash-badge">Active</span>
+                            {% else %}<span class="dash-badge is-inactive">Hidden</span>{% endif %}
+                        </td>
+                        <td><a href="?edit={{ item.pk }}" class="dash-btn dash-btn-sm dash-btn-outline">Edit</a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="dash-panel">
+        <div class="dash-panel-header">
+            <h2>{% if editing_obj %}Edit: {{ editing_obj.title }}{% else %}Select a Service{% endif %}</h2>
+        </div>
+        {% if form %}
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="hidden" name="item_id" value="{{ editing_obj.pk }}">
+            {% for field in form %}
+                {% if field.field.widget.input_type == "checkbox" %}
+                    <label class="dash-checkbox-row">{{ field }} {{ field.label }}</label>
+                {% else %}
+                    <div class="dash-form-group">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}<small style="color:#b91c1c">{{ field.errors.0 }}</small>{% endif %}
+                    </div>
+                {% endif %}
+            {% endfor %}
+            <button type="submit" class="dash-btn" style="width:100%;">Save Service</button>
+        </form>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

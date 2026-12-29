@@ -1,0 +1,22 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Site Settings{% endblock %}
+{% block page_title %}Site Settings &amp; Contact Info{% endblock %}
+
+{% block content %}
+<div class="dash-panel" style="max-width:860px;">
+    <div class="dash-panel-header">
+        <h2>Company &amp; Contact Configuration</h2>
+    </div>
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="dash-form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}<small style="color:#b91c1c">{{ field.errors.0 }}</small>{% endif %}
+            </div>
+        {% endfor %}
+        <button type="submit" class="dash-btn">Save Site Settings</button>
+    </form>
+</div>
+{% endblock %}

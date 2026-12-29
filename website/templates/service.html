@@ -856,59 +856,14 @@
         </div>
 
         <div class="services-container">
-
-            <a href="/services/hvac/" class="service-card">
-                <div class="service-number">01</div>
-                <h3>Healthcare HVAC Systems</h3>
-                <p>
-                    Clean airflow, HEPA filtration, and room pressure control
-                    engineered to protect patients, staff, visitors, and clinical areas.
-                </p>
+            {% for svc in services %}
+            <a href="/services/{{ svc.slug }}/" class="service-card">
+                <div class="service-number">{{ forloop.counter|stringformat:"02d" }}</div>
+                <h3>{{ svc.title }}</h3>
+                <p>{{ svc.short_description }}</p>
                 <div class="card-link">Explore Service <span>→</span></div>
             </a>
-
-            <a href="/services/modular-construction/" class="service-card">
-                <div class="service-number">02</div>
-                <h3>Healthcare Modular Construction</h3>
-                <p>
-                    Organized modular buildouts for patient towers, ER/urgent care,
-                    imaging suites, BSL-2 labs, pharmacies, surgical suites, clinics,
-                    and temporary spaces.
-                </p>
-                <div class="card-link">Explore Service <span>→</span></div>
-            </a>
-
-            <a href="/services/infection-control/" class="service-card">
-                <div class="service-number">03</div>
-                <h3>Infection Control Systems</h3>
-                <p>
-                    JCI-aligned room layouts, negative pressure (AIIR) and protective
-                    (PE) rooms, hands-free hygiene sinks, and hygienic surfaces.
-                </p>
-                <div class="card-link">Explore Service <span>→</span></div>
-            </a>
-
-            <a href="/services/medical-gas/" class="service-card">
-                <div class="service-number">04</div>
-                <h3>Medical Gas Supply Units (BHU &amp; Pendants)</h3>
-                <p>
-                    Bed head units and ceiling pendants delivering medical gases
-                    (O₂, vacuum, medical air, N₂, N₂O, AGSS, CO₂), power, data,
-                    and lighting at the point of care.
-                </p>
-                <div class="card-link">Explore Service <span>→</span></div>
-            </a>
-
-            <a href="/services/hospital-electrical/" class="service-card">
-                <div class="service-number">05</div>
-                <h3>Hospital Electrical System</h3>
-                <p>
-                    Reliable power distribution, automatic transfer switches (ATS),
-                    generators, and UPS backup for continuous clinical operations.
-                </p>
-                <div class="card-link">Explore Service <span>→</span></div>
-            </a>
-
+            {% endfor %}
         </div>
 
     </section>

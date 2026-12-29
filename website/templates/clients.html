@@ -1023,231 +1023,30 @@ footer.main-footer {
             <div class="clients-grid">
 
 
-                <!-- CLIENT 1: EMIRATES HEALTH SERVICES -->
-
+            <div class="clients-grid">
+                {% for client in clients %}
                 <div class="client-card">
                     <div class="client-card-inner">
 
                         <div class="client-card-front">
 
                             <div class="client-logo">
-                                <img src="{% static 'images/clients/emirates-health-services.jpg' %}"
-                                     alt="Emirates Health Services">
+                                <img src="{{ client.logo_url }}"
+                                     alt="{{ client.name }}">
                             </div>
 
-                            <h3>Emirates Health Services</h3>
+                            <h3>{{ client.name }}</h3>
 
                         </div>
 
                         <div class="client-card-back">
-                            <h3>Emirates Health Services</h3>
-                            <p>Ministry of Health, UAE</p>
+                            <h3>{{ client.name }}</h3>
+                            <p>{{ client.subtitle }}</p>
                         </div>
 
                     </div>
                 </div>
-
-
-                <!-- CLIENT 2: BURJEEL -->
-
-                <div class="client-card">
-                    <div class="client-card-inner">
-
-                        <div class="client-card-front">
-
-                            <div class="client-logo">
-                                <img src="{% static 'images/clients/burjeel.jpg' %}"
-                                     alt="Burjeel">
-                            </div>
-
-                            <h3>Burjeel</h3>
-
-                        </div>
-
-                        <div class="client-card-back">
-                            <h3>Burjeel</h3>
-                            <p>Burjeel Holdings</p>
-                        </div>
-
-                    </div>
-                </div>
-
-
-                <!-- CLIENT 3: ART -->
-
-                <div class="client-card">
-                    <div class="client-card-inner">
-
-                        <div class="client-card-front">
-
-                            <div class="client-logo">
-                                <img src="{% static 'images/clients/art.jpg' %}"
-                                     alt="ART">
-                            </div>
-
-                            <h3>ART</h3>
-
-                        </div>
-
-                        <div class="client-card-back">
-                            <h3>ART</h3>
-                            <p>Healthcare organization</p>
-                        </div>
-
-                    </div>
-                </div>
-
-
-                <!-- CLIENT 4: SHEIKH KHALIFA HOSPITAL -->
-
-                <div class="client-card">
-                    <div class="client-card-inner">
-
-                        <div class="client-card-front">
-
-                            <div class="client-logo">
-                                <img src="{% static 'images/clients/mubadarat-sheikh-khalifa-hospital.jpg' %}"
-                                     alt="Mubadarat and Sheikh Khalifa Hospital">
-                            </div>
-
-                            <h3>Sheikh Khalifa Hospital</h3>
-
-                        </div>
-
-                        <div class="client-card-back">
-                            <h3>Sheikh Khalifa Hospital</h3>
-                            <p>Mubadarat – Fujairah</p>
-                        </div>
-
-                    </div>
-                </div>
-
-
-                <!-- CLIENT 5: ELYZEE HOSPITAL -->
-
-                <div class="client-card">
-                    <div class="client-card-inner">
-
-                        <div class="client-card-front">
-
-                            <div class="client-logo">
-                                <img src="{% static 'images/clients/elyzee-hospital.jpg' %}"
-                                     alt="Elyzee Hospital">
-                            </div>
-
-                            <h3>Elyzee Hospital</h3>
-
-                        </div>
-
-                        <div class="client-card-back">
-                            <h3>Elyzee Hospital</h3>
-                            <p>Healthcare institution</p>
-                        </div>
-
-                    </div>
-                </div>
-
-
-                <!-- CLIENT 6: MEDICLINIC -->
-
-                <div class="client-card">
-                    <div class="client-card-inner">
-
-                        <div class="client-card-front">
-
-                            <div class="client-logo">
-                                <img src="{% static 'images/clients/mediclinic.jpg' %}"
-                                     alt="Mediclinic">
-                            </div>
-
-                            <h3>Mediclinic</h3>
-
-                        </div>
-
-                        <div class="client-card-back">
-                            <h3>Mediclinic</h3>
-                            <p>Healthcare provider</p>
-                        </div>
-
-                    </div>
-                </div>
-
-
-                <!-- CLIENT 7: MINISTRY OF HEALTH OMAN -->
-
-                <div class="client-card">
-                    <div class="client-card-inner">
-
-                        <div class="client-card-front">
-
-                            <div class="client-logo">
-                                <img src="{% static 'images/clients/ministry-of-health-oman.jpg' %}"
-                                     alt="Ministry of Health Oman">
-                            </div>
-
-                            <h3>Ministry of Health</h3>
-
-                        </div>
-
-                        <div class="client-card-back">
-                            <h3>Ministry of Health</h3>
-                            <p>Oman</p>
-                        </div>
-
-                    </div>
-                </div>
-
-
-                <!-- CLIENT 8: ROYAL HOSPITAL -->
-
-                <div class="client-card">
-                    <div class="client-card-inner">
-
-                        <div class="client-card-front">
-
-                            <div class="client-logo">
-                                <img src="{% static 'images/clients/royal-hospital.jpg' %}"
-                                     alt="Royal Hospital">
-                            </div>
-
-                            <h3>Royal Hospital</h3>
-
-                        </div>
-
-                        <div class="client-card-back">
-                            <h3>Royal Hospital</h3>
-                            <p>Healthcare institution</p>
-                        </div>
-
-                    </div>
-                </div>
-
-
-                <!-- CLIENT 9: AL QASSIMI HOSPITAL -->
-
-                <div class="client-card">
-                    <div class="client-card-inner">
-
-                        <div class="client-card-front">
-
-                            <div class="client-logo">
-                                <img src="{% static 'images/clients/al-qassimi-hospital.jpg' %}"
-                                     alt="Al Qassimi Hospital">
-                            </div>
-
-                            <h3>Al Qassimi Hospital</h3>
-
-                        </div>
-
-                        <div class="client-card-back">
-                            <h3>Al Qassimi Hospital</h3>
-                            <p>Ministry of Health, UAE</p>
-                        </div>
-
-                    </div>
-                </div>
-
-
+                {% endfor %}
             </div>
             <!-- END CLIENT GRID -->
 

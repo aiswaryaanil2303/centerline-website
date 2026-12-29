@@ -2128,89 +2128,36 @@
                 <div class="cert-left-col">
 
                     <div class="cert-selector-list" role="tablist" aria-label="ISO Certificates">
-
+                        {% for cert in certificates %}
                         <button type="button"
-                                class="cert-selector-card iso-9001 is-active"
+                                class="cert-selector-card {{ cert.accent_class }}{% if forloop.first %} is-active{% endif %}"
                                 role="tab"
-                                aria-selected="true"
-                                data-cert-title="ISO 9001:2015 — Quality Management System"
-                                data-cert-no="AE.07.100.9001.4777.0089"
-                                data-cert-validity="Issued: April 22, 2026 · Expires: April 21, 2029"
-                                data-cert-img="{% static 'images/certificates/iso-9001-2015-certificate.png' %}">
+                                aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+                                data-cert-title="{{ cert.standard_code }} — {{ cert.title }}"
+                                data-cert-no="{{ cert.certificate_number }}"
+                                data-cert-validity="Issued: {{ cert.issued_date }} · Expires: {{ cert.expiry_date }}"
+                                data-cert-img="{{ cert.certificate_image_url }}">
                             <div class="cert-selector-logo">
-                                <img src="{% static 'images/certificates/iso-9001-2015-logo.jpg' %}"
-                                     alt="IMQ and USCB 5169 ISO 9001:2015 Certification Logo">
+                                <img src="{{ cert.logo_url }}"
+                                     alt="{{ cert.accreditation }} {{ cert.standard_code }} Certification Logo">
                             </div>
                             <div class="cert-selector-info">
-                                <span class="cert-pill">Quality Management</span>
-                                <h3>ISO 9001:2015</h3>
-                                <div class="cert-selector-subtitle">Quality Management System</div>
+                                <span class="cert-pill">{{ cert.category_badge }}</span>
+                                <h3>{{ cert.standard_code }}</h3>
+                                <div class="cert-selector-subtitle">{{ cert.title }}</div>
                                 <div class="cert-selector-meta">
-                                    <strong>Cert No.:</strong> AE.07.100.9001.4777.0089<br>
-                                    Valid Apr 22, 2026 – Apr 21, 2029
+                                    <strong>Cert No.:</strong> {{ cert.certificate_number }}<br>
+                                    Valid {{ cert.issued_date }} – {{ cert.expiry_date }}
                                 </div>
                             </div>
                             <span class="cert-selector-arrow" aria-hidden="true">→</span>
                         </button>
-
-                        <button type="button"
-                                class="cert-selector-card iso-14001"
-                                role="tab"
-                                aria-selected="false"
-                                data-cert-title="ISO 14001:2015 — Environmental Management System"
-                                data-cert-no="AE.30.200.14001.4778.0089"
-                                data-cert-validity="Issued: April 22, 2026 · Expires: April 21, 2029"
-                                data-cert-img="{% static 'images/certificates/iso-14001-2015-certificate.png' %}">
-                            <div class="cert-selector-logo">
-                                <img src="{% static 'images/certificates/iso-14001-2015-logo.jpg' %}"
-                                     alt="IMQ and USCB 5169 ISO 14001:2015 Certification Logo">
-                            </div>
-                            <div class="cert-selector-info">
-                                <span class="cert-pill">Environmental Management</span>
-                                <h3>ISO 14001:2015</h3>
-                                <div class="cert-selector-subtitle">Environmental Management System</div>
-                                <div class="cert-selector-meta">
-                                    <strong>Cert No.:</strong> AE.30.200.14001.4778.0089<br>
-                                    Valid Apr 22, 2026 – Apr 21, 2029
-                                </div>
-                            </div>
-                            <span class="cert-selector-arrow" aria-hidden="true">→</span>
-                        </button>
-
-                        <button type="button"
-                                class="cert-selector-card iso-45001"
-                                role="tab"
-                                aria-selected="false"
-                                data-cert-title="ISO 45001:2018 — Occupational Health & Safety Management System"
-                                data-cert-no="AE.16.300.45001.4779.0089"
-                                data-cert-validity="Issued: April 22, 2026 · Expires: April 21, 2029"
-                                data-cert-img="{% static 'images/certificates/iso-45001-2018-certificate.png' %}">
-                            <div class="cert-selector-logo">
-                                <img src="{% static 'images/certificates/iso-45001-2018-logo.jpg' %}"
-                                     alt="IMQ and USCB 5169 ISO 45001:2018 Certification Logo">
-                            </div>
-                            <div class="cert-selector-info">
-                                <span class="cert-pill">Health &amp; Safety</span>
-                                <h3>ISO 45001:2018</h3>
-                                <div class="cert-selector-subtitle">Occupational Health &amp; Safety Management</div>
-                                <div class="cert-selector-meta">
-                                    <strong>Cert No.:</strong> AE.16.300.45001.4779.0089<br>
-                                    Valid Apr 22, 2026 – Apr 21, 2029
-                                </div>
-                            </div>
-                            <span class="cert-selector-arrow" aria-hidden="true">→</span>
-                        </button>
-
+                        {% endfor %}
                     </div>
 
                     <div class="cert-scope-box">
-                        <h4>Certified Scope — Centerline Technical Services Co. L.L.C (Abu Dhabi, UAE)</h4>
-                        <p>
-                            Air-conditioning ventilation &amp; air filtration systems installation and maintenance;
-                            medical equipment sales &amp; maintenance; medical engineering sales &amp; services;
-                            electromechanical, electrical transmission &amp; control equipment, electrical fittings,
-                            plumbing &amp; sanitary, false ceiling &amp; light partitions, carpentry, painting, and plaster works.
-                        </p>
+                        <h4>Certified Scope — {{ site.company_name }} (Abu Dhabi, UAE)</h4>
+                        <p>{{ site.certified_scope }}</p>
                         <a href="{% static 'certificates/centerline-ims-iso-certificates.pdf' %}"
                            target="_blank"
                            rel="noopener noreferrer"
@@ -2222,12 +2169,13 @@
                 </div>
 
                 <!-- RIGHT: LIVE CERTIFICATE VIEWER -->
+                {% with first_cert=certificates.first %}
                 <div class="cert-viewer-panel">
 
                     <div class="cert-viewer-header">
                         <div class="cert-viewer-title-wrap">
-                            <span id="activeCertNo">Hold Cert No.: AE.07.100.9001.4777.0089</span>
-                            <h3 id="activeCertTitle">ISO 9001:2015 — Quality Management System</h3>
+                            <span id="activeCertNo">Hold Cert No.: {{ first_cert.certificate_number }}</span>
+                            <h3 id="activeCertTitle">{{ first_cert.standard_code }} — {{ first_cert.title }}</h3>
                         </div>
                         <button type="button" class="cert-zoom-btn" id="certViewerZoomBtn">
                             Zoom / Full View
@@ -2239,15 +2187,15 @@
                             id="certViewerStage"
                             aria-label="Open full screen certificate preview">
                         <img id="activeCertImg"
-                             src="{% static 'images/certificates/iso-9001-2015-certificate.png' %}"
-                             alt="ISO 9001:2015 — Quality Management System Certificate">
+                             src="{{ first_cert.certificate_image_url }}"
+                             alt="{{ first_cert.standard_code }} — {{ first_cert.title }} Certificate">
                     </button>
 
                     <div class="cert-viewer-footer">
                         <div class="cert-viewer-status" id="activeCertValidity">
-                            <strong>Issued:</strong> April 22, 2026 &nbsp;·&nbsp; <strong>Expires:</strong> April 21, 2029
+                            <strong>Issued:</strong> {{ first_cert.issued_date }} &nbsp;·&nbsp; <strong>Expires:</strong> {{ first_cert.expiry_date }}
                         </div>
-                        <a href="{% static 'certificates/centerline-ims-iso-certificates.pdf' %}"
+                        <a href="{{ first_cert.pdf_url }}"
                            target="_blank"
                            rel="noopener noreferrer"
                            class="cert-viewer-link">
@@ -2256,6 +2204,7 @@
                     </div>
 
                 </div>
+                {% endwith %}
 
             </div>
 
@@ -2409,61 +2358,16 @@
             </div>
 
             <div class="about-gallery-grid">
-
+                {% for item in gallery_items %}
                 <div class="about-gallery-card">
-                    <img src="{% static 'images/projects/hvac-rooftop-ahu.jpg' %}"
-                         alt="Hospital rooftop air handling unit and ductwork">
+                    <img src="{{ item.image_url }}"
+                         alt="{{ item.alt_text|default:item.title }}">
                     <div class="about-gallery-caption">
-                        <span>Healthcare HVAC</span>
-                        <h3>Rooftop Air Handling Unit &amp; Ductwork</h3>
+                        <span>{{ item.category_label }}</span>
+                        <h3>{{ item.title }}</h3>
                     </div>
                 </div>
-
-                <div class="about-gallery-card">
-                    <img src="{% static 'images/projects/modular-surgical-suite.jpg' %}"
-                         alt="Modular hospital surgical suite with wall panels and ceiling booms">
-                    <div class="about-gallery-caption">
-                        <span>Modular Construction</span>
-                        <h3>Modular Surgical Suite &amp; Wall Systems</h3>
-                    </div>
-                </div>
-
-                <div class="about-gallery-card">
-                    <img src="{% static 'images/projects/infection-pressure-monitor.jpg' %}"
-                         alt="Hospital differential room pressure monitor">
-                    <div class="about-gallery-caption">
-                        <span>Infection Control</span>
-                        <h3>Room Pressure Monitoring &amp; Isolation</h3>
-                    </div>
-                </div>
-
-                <div class="about-gallery-card">
-                    <img src="{% static 'images/projects/medical-gas-pendants-or.jpg' %}"
-                         alt="Articulated ceiling medical gas pendants in clinical suite">
-                    <div class="about-gallery-caption">
-                        <span>Medical Gas Units</span>
-                        <h3>Articulated Ceiling Pendants &amp; BHUs</h3>
-                    </div>
-                </div>
-
-                <div class="about-gallery-card">
-                    <img src="{% static 'images/projects/electrical-main-switchgear.jpg' %}"
-                         alt="Hospital main electrical switchgear distribution panel">
-                    <div class="about-gallery-caption">
-                        <span>Hospital Electrical</span>
-                        <h3>Main Switchgear &amp; Critical Distribution</h3>
-                    </div>
-                </div>
-
-                <div class="about-gallery-card">
-                    <img src="{% static 'images/projects/modular-nicu-ward.jpg' %}"
-                         alt="Modular hospital NICU clinical bay">
-                    <div class="about-gallery-caption">
-                        <span>Critical Care</span>
-                        <h3>NICU &amp; Multi-Bay Clinical Spaces</h3>
-                    </div>
-                </div>
-
+                {% endfor %}
             </div>
 
         </div>

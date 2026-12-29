@@ -1778,160 +1778,23 @@ footer.main-footer {
         </div>
 
         <div class="clients-grid">
-
-            <!-- CLIENT 1 -->
+            {% for client in clients %}
             <div class="client-card">
                 <div class="client-card-inner">
                     <div class="client-card-front">
                         <div class="client-logo">
-                            <img src="{% static 'images/clients/emirates-health-services.jpg' %}"
-                                 alt="Emirates Health Services">
+                            <img src="{{ client.logo_url }}"
+                                 alt="{{ client.name }}">
                         </div>
-                        <h3>Emirates Health Services</h3>
+                        <h3>{{ client.name }}</h3>
                     </div>
                     <div class="client-card-back">
-                        <h3>Emirates Health Services</h3>
-                        <p>Ministry of Health, UAE</p>
+                        <h3>{{ client.name }}</h3>
+                        <p>{{ client.subtitle }}</p>
                     </div>
                 </div>
             </div>
-
-            <!-- CLIENT 2 -->
-            <div class="client-card">
-                <div class="client-card-inner">
-                    <div class="client-card-front">
-                        <div class="client-logo">
-                            <img src="{% static 'images/clients/burjeel.jpg' %}"
-                                 alt="Burjeel">
-                        </div>
-                        <h3>Burjeel</h3>
-                    </div>
-                    <div class="client-card-back">
-                        <h3>Burjeel</h3>
-                        <p>Burjeel Holdings</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- CLIENT 3 -->
-            <div class="client-card">
-                <div class="client-card-inner">
-                    <div class="client-card-front">
-                        <div class="client-logo">
-                            <img src="{% static 'images/clients/art.jpg' %}"
-                                 alt="ART">
-                        </div>
-                        <h3>ART</h3>
-                    </div>
-                    <div class="client-card-back">
-                        <h3>ART</h3>
-                        <p>Healthcare organization</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- CLIENT 4 -->
-            <div class="client-card">
-                <div class="client-card-inner">
-                    <div class="client-card-front">
-                        <div class="client-logo">
-                            <img src="{% static 'images/clients/mubadarat-sheikh-khalifa-hospital.jpg' %}"
-                                 alt="Sheikh Khalifa Hospital">
-                        </div>
-                        <h3>Sheikh Khalifa Hospital</h3>
-                    </div>
-                    <div class="client-card-back">
-                        <h3>Sheikh Khalifa Hospital</h3>
-                        <p>Mubadarat – Fujairah</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- CLIENT 5 -->
-            <div class="client-card">
-                <div class="client-card-inner">
-                    <div class="client-card-front">
-                        <div class="client-logo">
-                            <img src="{% static 'images/clients/elyzee-hospital.jpg' %}"
-                                 alt="Elyzee Hospital">
-                        </div>
-                        <h3>Elyzee Hospital</h3>
-                    </div>
-                    <div class="client-card-back">
-                        <h3>Elyzee Hospital</h3>
-                        <p>Healthcare institution</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- CLIENT 6 -->
-            <div class="client-card">
-                <div class="client-card-inner">
-                    <div class="client-card-front">
-                        <div class="client-logo">
-                            <img src="{% static 'images/clients/mediclinic.jpg' %}"
-                                 alt="Mediclinic">
-                        </div>
-                        <h3>Mediclinic</h3>
-                    </div>
-                    <div class="client-card-back">
-                        <h3>Mediclinic</h3>
-                        <p>Healthcare provider</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- CLIENT 7 -->
-            <div class="client-card">
-                <div class="client-card-inner">
-                    <div class="client-card-front">
-                        <div class="client-logo">
-                            <img src="{% static 'images/clients/ministry-of-health-oman.jpg' %}"
-                                 alt="Ministry of Health Oman">
-                        </div>
-                        <h3>Ministry of Health</h3>
-                    </div>
-                    <div class="client-card-back">
-                        <h3>Ministry of Health</h3>
-                        <p>Oman</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- CLIENT 8 -->
-            <div class="client-card">
-                <div class="client-card-inner">
-                    <div class="client-card-front">
-                        <div class="client-logo">
-                            <img src="{% static 'images/clients/royal-hospital.jpg' %}"
-                                 alt="Royal Hospital">
-                        </div>
-                        <h3>Royal Hospital</h3>
-                    </div>
-                    <div class="client-card-back">
-                        <h3>Royal Hospital</h3>
-                        <p>Healthcare institution</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- CLIENT 9 -->
-            <div class="client-card">
-                <div class="client-card-inner">
-                    <div class="client-card-front">
-                        <div class="client-logo">
-                            <img src="{% static 'images/clients/al-qassimi-hospital.jpg' %}"
-                                 alt="Al Qassimi Hospital">
-                        </div>
-                        <h3>Al Qassimi Hospital</h3>
-                    </div>
-                    <div class="client-card-back">
-                        <h3>Al Qassimi Hospital</h3>
-                        <p>Ministry of Health, UAE</p>
-                    </div>
-                </div>
-            </div>
-
+            {% endfor %}
         </div>
 
     </div>
@@ -1959,7 +1822,7 @@ footer.main-footer {
                 planning, installation, testing, commissioning, and support.
             </p>
 
-            <a href="mailto:sales@centerline.ae" class="contact-button">
+            <a href="mailto:{{ site.primary_email }}" class="contact-button">
                 Email Centerline
             </a>
 
@@ -1970,7 +1833,7 @@ footer.main-footer {
             <div class="contact-item">
                 <h3>WEBSITE</h3>
                 <p>
-                    <a href="https://www.centerline.ae" target="_blank" rel="noopener">
+                    <a href="{{ site.website_url }}" target="_blank" rel="noopener">
                         www.centerline.ae
                     </a>
                 </p>
@@ -1979,8 +1842,8 @@ footer.main-footer {
             <div class="contact-item">
                 <h3>EMAIL</h3>
                 <p>
-                    <a href="mailto:sales@centerline.ae">
-                        sales@centerline.ae
+                    <a href="mailto:{{ site.primary_email }}">
+                        {{ site.primary_email }}
                     </a>
                 </p>
             </div>
@@ -1988,16 +1851,16 @@ footer.main-footer {
             <div class="contact-item">
                 <h3>PHONE</h3>
                 <p>
-                    <a href="tel:+971505204975">+971 50 520 4975</a><br>
-                    <a href="tel:+971553106547">+971 55 310 6547</a>
+                    <a href="tel:{{ site.phone_primary|cut:' ' }}">{{ site.phone_primary }}</a><br>
+                    <a href="tel:{{ site.phone_secondary|cut:' ' }}">{{ site.phone_secondary }}</a>
                 </p>
             </div>
 
             <div class="contact-item">
                 <h3>DIRECT EMAIL</h3>
                 <p>
-                    <a href="mailto:syedmohd@centerline.ae">
-                        syedmohd@centerline.ae
+                    <a href="mailto:{{ site.direct_email }}">
+                        {{ site.direct_email }}
                     </a>
                 </p>
             </div>
@@ -2006,7 +1869,7 @@ footer.main-footer {
                 <h3>LOCATIONS</h3>
                 <p>
                     Dubai ·
-                    <a href="https://www.google.com/maps?q=24.49607276916504,54.38163375854492&z=17&hl=en"
+                    <a href="{{ site.abu_dhabi_maps_url }}"
                        target="_blank"
                        rel="noopener noreferrer"
                        style="text-decoration:underline;text-underline-offset:3px;">
@@ -2018,7 +1881,7 @@ footer.main-footer {
             <div class="contact-item">
                 <h3>INSTAGRAM</h3>
                 <p>
-                    <a href="https://www.instagram.com/centerlin_e?igsh=c2h0bmdlNTN5YzV4&utm_source=qr"
+                    <a href="{{ site.instagram_url }}"
                        target="_blank"
                        rel="noopener noreferrer"
                        style="display:inline-flex;align-items:center;gap:8px;">
@@ -2027,7 +1890,7 @@ footer.main-footer {
                             <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
                             <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
                         </svg>
-                        @centerlin_e
+                        {{ site.instagram_handle }}
                     </a>
                 </p>
             </div>

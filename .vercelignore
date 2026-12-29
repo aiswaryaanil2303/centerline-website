@@ -6,3 +6,5 @@ staticfiles/
 .env
 .env.local
 db.sqlite3
+cpanel_dist/
+centerline_cpanel_frontend.zip
