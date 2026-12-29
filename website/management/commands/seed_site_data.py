@@ -1,3 +1,6 @@
+import os
+
+from django.contrib.auth import get_user_model
 from django.core.management.base import BaseCommand
 
 from website.models import (
@@ -267,3 +270,16 @@ class Command(BaseCommand):
                 },
             )
         self.stdout.write(self.style.SUCCESS(f"Gallery items seeded: {len(gallery_data)}"))
+
+        admin_password = os.environ.get("DJANGO_SUPERUSER_PASSWORD")
+        if admin_password:
+            User = get_user_model()
+            admin_username = os.environ.get("DJANGO_SUPERUSER_USERNAME", "admin")
+            admin_email = os.environ.get("DJANGO_SUPERUSER_EMAIL", "")
+            if not User.objects.filter(username=admin_username).exists():
+                User.objects.create_superuser(
+                    username=admin_username,
+                    email=admin_email,
+                    password=admin_password,
+                )
+                self.stdout.write(self.style.SUCCESS(f"Superuser created: {admin_username}"))
